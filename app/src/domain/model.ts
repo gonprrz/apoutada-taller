@@ -18,7 +18,7 @@ export interface Task {
   orderId: WorkOrder['id']
   technicalState: typeof legacyStates[keyof typeof legacyStates]
   forecast?: Measurement
-  waitingSeconds: number
+  waitingSeconds?: number
 }
 
 export interface Assignment {
@@ -32,7 +32,7 @@ export interface Assignment {
 export interface WorkSpan {
   readonly id: Id<'span'>
   readonly assignmentId: Assignment['id']
-  readonly costDestinationId: Id<'destination'>
+  readonly costDestinationId?: Id<'destination'>
   readonly startedAtMs: number
   readonly endedAtMs?: number
 }

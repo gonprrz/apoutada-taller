@@ -7,3 +7,12 @@ h2 { margin: 0; }
 select, output { display: block; padding: .8rem; border-radius: .5rem; font: inherit; }
 select { width: 100%; margin: .4rem 0 1rem; border: 1px solid #718694; }
 output { background: #d7f6ed; color: #084c46; font-weight: 700; }
+section { margin-bottom: 1rem; overflow-wrap: anywhere; }
+button { padding: .8rem; border: 0; border-radius: .5rem; background: #075b60; color: white; font: inherit; cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+.controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: 1rem; }
+.review { background: #fff0c7; color: #784300; }
+.invalid { background: #ffe4df; color: #941f12; }
+.insufficient { background: #e2effc; color: #134b78; }
+input { max-width: 100%; }
+pre { white-space: pre-wrap; max-height: 20rem; overflow: auto; }

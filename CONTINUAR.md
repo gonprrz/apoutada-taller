@@ -66,3 +66,40 @@ Dependencias directas verificadas en package.json, package-lock.json y node_modu
 Desde app/ en PowerShell, npm.cmd run typecheck, npm.cmd test y npm.cmd run build terminaron con código 0. Pasaron 35 pruebas Vitest y los 108 casos de equivalencia ya mencionados. BigInt compara la representación decimal del límite, incluida la notación científica. Se probaron fronteras de porcentaje y minutos, unidad desconocida, ampliaciones incompatibles y desbordamiento de la suma. Vite generó app/dist/ y se verificó el mismo SHA-256 del HTML original antes y después. Los archivos protegidos coinciden con v0.8.2.
 
 Para arrancar en desarrollo usar npm.cmd run dev desde app/. Pendiente validación visual cuando se autorice. La pantalla solo demuestra la regla de cierre. La V0.9.0 completa sigue en desarrollo. Para el bloque B, previa autorización, concretar persistencia atómica, recuperación y pruebas con copias ficticias.
+
+## V0.9.0-dev.2 · Fase 6.3, bloque B en validación
+
+Persistencia y recuperación sintética. Base apoutada-dev-b, esquema Dexie 1. records agrupa filas discriminadas con clave id e índices kind, personId, assignmentId, taskId y origin único para lotes. operations usa id y state. metadata usa key para el dispositivo. Identificadores UUID locales, autor de diagnóstico simulado. La versión anterior de cada fila es la propuesta menos uno. En una transacción de escritura se comprueban referencias, versión y solapes por persona y se persisten juntas filas y operación pendiente. Conflictos conservan la propuesta separada. Reintento por ID y contenido. Sin entrega remota.
+
+Instantes Unix en ms, fecha civil Europe/Madrid, saldos y previsiones en segundos. La unión de intervalos se calcula por intervención y el tiempo-persona por suma. Los materiales se contabilizan por utilización, sin volver a restar devoluciones. El contrato de A evoluciona a cambios de varias entidades para permitir pausas atómicas. La interfaz de diagnóstico usa exclusivamente ejemplos.
+
+Importación explícita de instantánea sintética 0.8.2 con origin estable y cuatro workers en orden heredado. Conservar el mismo origin en cada reintento. Los índices solo localizan datos dentro de la instantánea original preservada mediante sourceId y sourcePath. Otro origen se trata como lote independiente. Un cambio se presenta para revisión sin fusión. Se conserva s como saldo y el detalle diario, notas, previsiones, ampliaciones y materiales previstos/descartados en el original. No se infieren intervalos, destino ni unidad de previsión. JSON de desarrollo formato 1 con historial, metadatos y comprobación accidental FNV-1a, sin autenticidad ni cifrado. Restauración aislada por suma de comprobación, sin sustituir el almacén activo.
+
+Pendiente instalación exacta de dexie y fake-indexeddb por Gonzalo. npm.cmd run typecheck, npm.cmd test y npm.cmd run build devolvieron 1 por dependencias ausentes. Ejecución parcial Vitest: 35 casos A y 10 nuevos de dominio, migración y copia en memoria superados. Equivalencia independiente: 108 casos. Regresiones originales: 12, 122 y 28 comprobaciones, salida 0. Pendientes validaciones completas, incluidos fallos inyectados, dos conexiones, actualización de esquema aislada y dos simulaciones sin red. fake-indexeddb no acredita cuota, batería ni persistencia física.
+
+Tras validar, prueba manual desde app/ con npm.cmd run dev. Crear OT, registrar dos horas, materiales e incidencia, recargar, exportar, verificar recepción, validar y restaurar por separado. Comparar antes de añadir más datos. Importar dos veces el ejemplo y verificar omisión. Probar apertura en dispositivos cuando se autorice. Antes de C acordar tareas compartidas, revisión de conflictos y tratamiento de incidencias resueltas. Antes de datos reales revisar permisos, cifrado, custodia y restauración.
+
+### Cierre técnico del bloque B · V0.9.0-dev.2
+
+Gonzalo instaló dexie 4.4.7 y fake-indexeddb 6.2.9 (desarrollo). Versiones exactas verificadas. npm.cmd run typecheck, npm.cmd test y npm.cmd run build terminaron con código 0. Vitest ejecutó 64 pruebas (35 de A, 10 nuevas de dominio y copia, 19 nuevas de integración). Además, 108 equivalencias y las tres regresiones originales (12, 122 y 28 comprobaciones) pasaron. Salida en app/dist/. Referencia protegida sin diferencias contra v0.8.2.
+
+Se conservan las tres tablas. Esquema 2 añade en records orderId, technicalState, date, startedAtMs, [taskId+kind] y [assignmentId+startedAtMs]. Los registros y la copia formato 1 conservan su estructura. Validación con vecinos temporales por asignación sobre histórico ya validado. Coste dependiente del número de asignaciones por persona. Los contadores se recuperan por instantes. El diagnóstico lee tareas, tramos y saldos para sus totales y consulta movimientos de la selección. Reserva la instantánea completa para detalle explícito, copia y comparación. La comprobación de la copia recorre todos los registros e historial y ordena intervalos.
+
+Medición aislada en fake-indexeddb con 3000 tramos precargados de una asignación. Consultar diez tramos tardó 12 ms por recorrido y 1 ms por índice. Dos propuestas solapadas y un alta contigua tardaron juntas 6 ms. Una muestra en memoria, sin garantía de latencia física. Antes de ampliar volumen, medir muchas asignaciones por persona y memoria de las copias con adjuntos. Valorar entonces un índice por persona e instante o aislar tramos si se justifica.
+
+Cobertura de docs/BLOQUE_B.md, apartado 20. Casos agrupados por comportamiento en app/tests/local.test.ts y storage.test.ts.
+
+| Casos | Evidencia |
+|---|---|
+| 01–10 | Apertura, reapertura de OT, IDs, relaciones y parte completo con inicio, cierre, filtros e incidencia. |
+| 11–17 | Transacción confirmada por evento complete, fallos tras escribir filas, rechazo de huérfanos y reintentos por ID. |
+| 18–25 | Fechas y duraciones inválidas, solapes, inicios simultáneos, ayuda, jornada de 23 h y unión de intervalos. |
+| 26–30 | Dos conexiones, versión obsoleta, primera escritura conservada, propuesta en conflicto y carrera de inicios. |
+| 31–40 | Lote repetido, cinco códigos, persona por índice, instantánea original con notas y ampliación, materiales, saldos, cambios y rechazo. |
+| 41–53 | Copia validada y comparada íntegramente, restauración repetida y aislada, versión futura, daño, duplicados, relaciones y conflictos. |
+| 54–59 | Cuota y aborto inyectados, API ausente, reversión, reintento y confirmación solo al completar. Bloqueo de pestañas reales pendiente. |
+| 60–65 | Dos almacenes simulados. Reenvío único e ID incompatible. El cierre se mantiene y la propuesta temporal queda en conflicto sin duplicar totales. No hay acuse remoto. |
+| 66–70 | Tres retirados, dos utilizados, uno devuelto, consumo dos y solicitud sin referencia identificada. |
+| 71–73 | Actualización 1 a 2 con filas y operaciones reales de prueba, y reversión al fallar tras una eliminación en base temporal. |
+
+Prueba física pendiente de Gonzalo. En una base inicialmente vacía el circuito de diagnóstico deja una OT, una tarea, un tramo de dos horas, tres movimientos, dos filtros utilizados y cuatro operaciones pendientes. Guardar la copia fuera del navegador y verificar comparación antes de modificar el original. La importación de ejemplo añade 7200 s históricos, 3600 sin detalle diario. Repetirla omite una OT. Validar también persistencia al cerrar el navegador y mensajes de error. Pendientes del futuro bloque C: decidir uso compartido, permisos y resolución de incidencias antes de trasladar Mi jornada.

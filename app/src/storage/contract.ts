@@ -1,20 +1,55 @@
 import type { Assignment, Id, Issue, Person, Task, WorkOrder, WorkSpan } from '../domain/model'
 
-export type RecordData = Person | WorkOrder | Task | Assignment | WorkSpan | Issue
-export interface Operation {
-  schemaVersion: 1
+export const schema = 2
+export type Meta = { key: 'device'; value: Id<'device'> }
+
+export function id<K extends string>(): Id<K> {
+  return crypto.randomUUID() as Id<K>
+}
+
+export type Material = {
+  kind: 'material'
+  id: Id<'material'>
+  taskId: Task['id']
+  author: string
+  movement: 'requested' | 'withdrawn' | 'used' | 'returned'
+  quantity: number
+  unit: string
+  date: string
+  description: string
+  reference?: string
+  relatedId?: Id<'material'>
+  original?: string
+}
+
+export type Entry =
+  | (WorkOrder & { kind: 'order'; boat: string })
+  | (Person & { kind: 'person' })
+  | (Task & { kind: 'task'; title: string; paused?: boolean })
+  | (Assignment & { kind: 'assignment' })
+  | (WorkSpan & { kind: 'span'; correctionOf?: WorkSpan['id'] })
+  | (Issue & { kind: 'issue'; note: string })
+  | Material
+  | { kind: 'balance'; id: Id<'balance'>; assignmentId: Assignment['id']; seconds: number }
+  | { kind: 'source'; id: Id<'source'>; origin: string; original: string }
+
+// Ruta dentro de la instantánea inmutable. Nunca se usa como ID entre lotes.
+export type Row = Entry & { version: number; sourceId?: Id<'source'>; sourcePath?: string }
+export interface Change {
   id: Id<'operation'>
+  type: 'create' | 'work' | 'pause' | 'issue' | 'materials' | 'close' | 'import'
   authorId: Id<'user'>
   deviceId: Id<'device'>
   createdAtMs: number
-  baseVersion?: number
-  record: RecordData
+  // Cada fila incluye su entidad, ID y versión propuesta. Base = versión - 1.
+  rows: Row[]
+}
+export interface Operation extends Change {
   state: 'pending' | 'synced' | 'conflict'
+  reason?: string
 }
 
-export interface StorageContract {
-  // Guardar operation.record y su operación de forma atómica o revertir ambos.
-  save(operation: Operation & { state: 'pending' }): Promise<
-    { ok: true } | { ok: false; error: string }
-  >
+export function change(type: Change['type'], rows: Row[], deviceId: Id<'device'>,
+  authorId: Id<'user'>): Change {
+  return { id: id(), type, rows, authorId, deviceId, createdAtMs: Date.now() }
 }
