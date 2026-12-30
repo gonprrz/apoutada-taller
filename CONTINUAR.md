@@ -52,3 +52,17 @@ Pruebas de perfiles con confirm() bloqueado, 122 comprobaciones incluidas las 12
 Oficina genera el Excel por fecha aunque no haya movimientos. Administración exporta las órdenes a CSV. Se intenta descargar mediante un enlace visible, con reintento, Guardar como cuando el entorno lo ofrece y copia tabulada por hoja. Solo se confirma guardado cuando el selector de archivos finaliza la escritura. Comprobar recepción efectiva en el dispositivo. Las confirmaciones de cambio de tarea, trabajo interno y restablecimiento se hacen dentro de la aplicación.
 Restablecer requiere casilla y confirmación. Se guarda una única copia local en poutada1.beforeReset, recuperable en Administración. Recuperar intercambia los estados. Los relojes activos conservan su fecha de inicio. Una sola pestaña. La copia local no protege contra borrado de datos del navegador. No restablecer las pruebas del usuario. Probar el circuito completo solo con un perfil de navegador aparte y datos ficticios.
 Ejecutar también node exportaciones.cjs. No efectuar comprobaciones con navegador salvo nueva indicación. Se recomienda iniciar el desarrollo paralelo en VS Code tras validar esta corrección y mantener Sites como referencia hasta probar el circuito compartido de OT, horas y Excel.
+
+## V0.9.0-dev.1 · Fase 6.3, bloque A completado
+
+Aplicación independiente en app/ con React, TypeScript estricto, Vite y Vitest. src/App.tsx muestra dos ejemplos sintéticos. src/domain/ separa OT, tareas, asignaciones, tramos e incidencias. src/storage/ define el contrato de escritura atómica de registro y operación (esquema 1), sin persistencia operativa.
+
+decideClosure recibe segundos enteros por duración o tiempo-persona. Suma ampliaciones aceptadas y conserva cualquier incidencia histórica y el exceso como motivos simultáneos. Compara los límites decimales sin redondear segundos. Sin previsión positiva deja la desviación sin calcular. A diferencia de la referencia devuelve estados explícitos ante datos insuficientes, incompatibles o inválidos. El cierre es exclusivamente técnico.
+
+Node 22.20.0 desde la raíz: node --experimental-strip-types app/tests/equivalence.mjs superó 108 casos contra la referencia en VM. Las tres regresiones indicadas arriba terminaron con código 0 (12 aserciones, 122 y 28 comprobaciones). Sin pruebas de navegador.
+
+Dependencias directas verificadas en package.json, package-lock.json y node_modules. React y React DOM 19.3.1, TypeScript 7.1.2, Vite 8.4.6, Vitest 5.1.2, @vitejs/plugin-react 6.4.0, @types/react 19.3.4 y @types/react-dom 19.3.0. Versionar app/package-lock.json.
+
+Desde app/ en PowerShell, npm.cmd run typecheck, npm.cmd test y npm.cmd run build terminaron con código 0. Pasaron 35 pruebas Vitest y los 108 casos de equivalencia ya mencionados. BigInt compara la representación decimal del límite, incluida la notación científica. Se probaron fronteras de porcentaje y minutos, unidad desconocida, ampliaciones incompatibles y desbordamiento de la suma. Vite generó app/dist/ y se verificó el mismo SHA-256 del HTML original antes y después. Los archivos protegidos coinciden con v0.8.2.
+
+Para arrancar en desarrollo usar npm.cmd run dev desde app/. Pendiente validación visual cuando se autorice. La pantalla solo demuestra la regla de cierre. La V0.9.0 completa sigue en desarrollo. Para el bloque B, previa autorización, concretar persistencia atómica, recuperación y pruebas con copias ficticias.

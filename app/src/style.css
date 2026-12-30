@@ -1,0 +1,9 @@
+body { margin: 0; background: #f1f5f7; color: #102e43; font: 1rem/1.5 system-ui; }
+main { max-width: 40rem; margin: 6vh auto; padding: 1rem; }
+header { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; font-weight: 700; }
+small { color: #076168; }
+section { padding: clamp(1rem, 5vw, 2rem); background: white; border-radius: 1rem; }
+h2 { margin: 0; }
+select, output { display: block; padding: .8rem; border-radius: .5rem; font: inherit; }
+select { width: 100%; margin: .4rem 0 1rem; border: 1px solid #718694; }
+output { background: #d7f6ed; color: #084c46; font-weight: 700; }

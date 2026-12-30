@@ -25,6 +25,7 @@ service-account*.json
 
 # Dependencias JavaScript
 node_modules/
+/app/dist/
 .npm/
 .pnpm-store/
 .yarn/cache/
