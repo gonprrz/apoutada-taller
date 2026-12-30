@@ -1,0 +1,269 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>A Poutada · Taller v0.8.2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f7;color:#102e43;font:15px/1.45 system-ui}aside{position:fixed;inset:0 auto 0 0;width:228px;background:#092637;color:white;padding:28px 16px;display:flex;flex-direction:column;gap:6px}main{margin-left:228px;padding:0 4vw 60px;max-width:1550px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{height:78px;border-bottom:1px solid #d6e0e6;margin-bottom:32px}button,input,textarea,select{font:inherit;color:inherit;border:1px solid #d6e0e6;background:white;padding:12px 16px;border-radius:10px;font-weight:600;max-width:100%}button,select{cursor:pointer}button:hover{filter:brightness(.94)}button:active{transform:translateY(1px)}aside button{text-align:left;border:none;background:transparent;color:#b9ced9;display:flex;gap:13px;align-items:center}aside button:hover{background:#15394a}.on,.mint{background:#63e2c4!important;color:#08342f}svg{vertical-align:middle}button svg{margin-right:4px}small,.tag{font:bold 11px/1.4 system-ui;text-transform:uppercase;letter-spacing:1.45px}aside small{color:#8aa8b8;margin:34px 14px 10px}.brand{font-size:21px;font-weight:800;letter-spacing:-.7px}.brand svg{color:#62e8c9;width:43px;height:40px;margin-right:8px}h1,h2,h3,p{margin:0 0 8px}h1{font-size:clamp(28px,3vw,38px);letter-spacing:-1.3px}h2{font-size:21px;letter-spacing:-.6px}p,.muted{color:#627988}.panel,.hero{background:white;border:1px solid #dfe7ea;border-radius:18px;padding:24px;margin-top:18px;box-shadow:0 4px 10px #12354a04;overflow-wrap:anywhere}.hero{background:linear-gradient(115deg,#07334a,#076168);color:white;position:relative;overflow:hidden;padding:28px;border:none}.art{position:absolute;right:0;top:0;width:52%;height:100%;pointer-events:none}.front{position:relative}.hero p{color:#c4e6e9}.hero small{color:#71edd1}.time{font-size:clamp(36px,4.2vw,58px);letter-spacing:-2px;font-weight:650;font-variant-numeric:tabular-nums}.track{height:7px;background:#ffffff35;border-radius:8px;overflow:hidden;margin:6px 0 12px;width:min(100%,360px)}.track i{display:block;background:#60e6c6;height:100%}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.primary{background:#007c70;color:white;border-color:transparent}.ghost{background:#092f43aa;color:white;border-color:#ffffff60}.warn{background:#fff0d7;color:#8f4b00;border-color:transparent}.pill{padding:6px 10px;border-radius:7px;background:#e6f4f2;color:#097366;font-size:12px;font-weight:700;display:inline-block}.line{padding:17px 0;border-bottom:1px solid #e6ecef}.line:last-child{border:0;padding-bottom:0}.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:18px}.stats,.board{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stats b{font-size:26px;display:block}.board .panel,.stats .panel{padding:16px}.board h3{margin-top:24px;font-size:15px}.board button{width:100%;margin-top:10px}.avatar{display:inline-grid;place-items:center;background:#d3eee9;color:#125b54;width:39px;height:39px;border-radius:50%;font-weight:750}.sub{font-size:13px;color:#627988;margin-top:4px}dialog{border:none;border-radius:19px;color:inherit;width:min(515px,95vw);padding:24px;max-height:92dvh}dialog::backdrop{background:#061f32a8}label{display:block;font-size:14px;font-weight:600;margin:14px 0}label>*{display:block;width:100%;margin-top:6px}textarea{min-height:110px;font-weight:400}img{max-width:100%;max-height:180px}#mobile{display:none}.daily{background:#e2eeeF;height:9px;margin:12px 0;border-radius:9px;overflow:hidden}.daily i{display:block;background:#0b9886;height:100%}
+@media(max-width:1120px){.board,.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.art{width:44%}}
+@media(max-width:820px){aside{display:none}main{margin:0;padding:0 16px 50px}header{margin-bottom:20px;height:auto;padding:14px 0}#mobile{display:flex;justify-content:space-between;align-items:center;background:#092637;color:white;padding:12px 15px}#mobile select{background:#153e51;padding:9px;border-color:#50707f;width:48%}.brand{font-size:17px}.brand svg{width:31px}.hero,.panel{padding:19px}.grid{gap:0}.actions button{flex:auto;padding:12px}.art{width:45%;height:160px;top:55px;opacity:.7}.time{margin-top:12px}.track{width:65%}.hero .sub{color:white}.stats b{font-size:21px}.board{grid-template-columns:1fr}.board .panel{margin-top:8px}.row{gap:8px}button,select{font-size:14px}.hero h1{font-size:27px}}
+
+.simple #topbar{display:none}.simple main{padding-bottom:18px}.simple #app{max-width:740px;margin:auto}.person{background:transparent;color:inherit;border:0;padding:10px;font-size:17px}.worker{text-align:center;padding:clamp(14px,4vh,36px) 0 16px}.worker h1{margin:0;font-size:clamp(28px,5vw,39px);overflow-wrap:anywhere}.worker p{font-size:18px;margin:2px 0}.worker .time{font-size:clamp(34px,6vh,52px);margin:0;line-height:1.2}.quad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.quad button{min-height:145px;height:clamp(145px,26svh,228px);border:0;border-radius:22px;font-size:clamp(22px,3vw,32px);font-weight:750;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;letter-spacing:-.7px;padding:4px;box-shadow:inset 0 -5px #0001}.quad svg{width:clamp(42px,8vh,68px);height:clamp(42px,8vh,68px);margin:0}.quad button:active{transform:scale(.97)}.talk{background:#0b496a;color:white}.hold{background:#ffdf88;color:#472e01}.done{background:#047567;color:white}.flag{background:#ffdbd3;color:#8a2918}.simple dialog button{min-height:50px;font-size:17px}.simple dialog input,.simple dialog textarea,.simple dialog select{font-size:17px}.simple #limit{color:#943709}.simple .brand{cursor:pointer}.simple #mobile{padding:9px 14px}.simple #mobile .person{width:auto}.simple #mobile option{color:#102e43;background:white}
+@media(max-width:820px){.simple main{padding:0 13px 15px}.quad{gap:11px}.quad button{font-size:clamp(21px,6vw,29px);height:clamp(128px,calc(50svh - 128px),240px);min-height:128px}.worker{padding:16px 0}.worker p{font-size:16px}}
+@media(max-height:500px) and (orientation:landscape){.quad{grid-template-columns:repeat(4,1fr)}.quad button{font-size:19px;min-height:110px}.worker{padding:4px}.worker h1{font-size:22px}}
+@media(max-width:820px){.desktopPerson{display:none}}@media(min-width:1250px){.board{grid-template-columns:repeat(5,minmax(0,1fr))}}.board h2{font-size:18px}.board .panel{min-width:0}
+.identity{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px auto;max-width:520px}
+.identity button{display:grid;justify-items:center;align-content:center;gap:8px;min-height:112px;background:white;border:2px solid #cadde1;color:#102e43;font-size:23px;border-radius:18px}
+.identity button:hover,.identity button:focus-visible{border-color:#00766e;background:#e6f7f3}
+.identity small,.profile small{text-transform:none;overflow-wrap:anywhere;font-size:14px;font-weight:500}
+.profile{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:8px 12px;border-radius:14px;background:#123d50;color:white;font-size:18px}
+.profile small{color:#bcf5ec}
+#mobile .profile{padding:7px;gap:6px}
+@media(max-width:365px){.identity button:not(:disabled) small{display:none}.identity button:disabled small{letter-spacing:0}#mobile .brand{font-size:15px}#mobile .profile{font-size:16px;flex-direction:column;gap:0}}
+</style>
+<div id=mobile></div><aside id=side></aside><main><header id=topbar></header><section id=app></section></main><datalist id=medidas><option value="bote"><option value="litros"><option value="piezas"><option value="metros"><option value="kg"><option value="rollos"></datalist><dialog id=dlg></dialog>
+<script>
+const $=id=>document.getElementById(id),esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const paths=['M12 3a9 9 0 1 0 .1 0M12 7v5l4 2','M3 4h18v16H3zM9 4v16M15 4v16','M5 3h14v18H5zM9 8h6M9 12h6M9 16h3','M4 20V10h3v10zM11 20V4h3v16zM18 20v-7h3v7z','M3 6h6m4 0h8M3 17h12m4 0h2M9 4h4v4H9zM15 15h4v4h-4z','M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 10v1a7 7 0 0 0 14 0v-1M12 18v4','M3 13l9-4 9 4-3 5M6 18l-3-5M7 11V5h10v6M12 5V2M2 21q3-3 6 0 3-3 6 0 3-3 8 0','M8 5v14M16 5v14','M4 12l5 5L20 6','M12 3L2 21h20zM12 10v4m0 3v.2']
+const ic=i=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[i]+'"/></svg>',brand='<div class="brand">'+ic(6)+'A Poutada</div>',roles=['Mi jornada','Taller','Oficina','Dirección','Administración'],people=['José','Brais','Eva','Borja'],cost=[20,15,16,25],cat=['Reparación de fibra','Cambio de filtro decantador','Limpieza interior','Diagnóstico de motor','Aplicación de patente','Mantenimiento de motor','Organización del taller','Botadura','Montaje de plataformas'],states=['Pendiente','En curso','En espera','Terminada','Pendiente de revisión']
+const backupKey='poutada1.beforeReset'
+const profileKey='poutada.worker.v1', workerIds=['jose','brais','eva','borja']
+function remembered(){try{return workerIds.indexOf(localStorage.getItem(profileKey))}catch{return -1}}
+function identities(){
+return '<div class=identity>'+people.map((p,i)=>'<button type=button onclick="identify('+i+')" '+(who===i?'disabled':'')+'>'+esc(p)+'<small>'+(who===i?'Perfil actual':['Fibra y pintura','Electromecánica','Limpieza','Jefe de taller'][i])+'</small></button>').join('')+'</div>'
+}
+function switchProfile(){
+if(dlg.open)return
+pop('Cambiar trabajador','<p>Estás como <b>'+people[who]+'</b>. Los contadores seguirán en marcha.</p>'+identities()+btn('Cancelar','dlg.close()'))
+}
+function identify(i){
+if(!people[i]||i===who||role!==0)return
+if(who<0)return applyProfile(i)
+if(!dlg.open)return
+const running=S.jobs.find(j=>j.u===who&&j.start)
+const note=running?'El contador de '+esc(people[who])+' en <b>'+esc(running.boat)+'</b> seguirá en marcha.':'Los tiempos y las pausas se conservarán.'
+pop('¿Cambiar de trabajador?', '<p style="font-size:22px"><b>'+esc(people[who])+' → '+esc(people[i])+'</b></p><p>'+note+'</p><div class=actions>'+btn('Cancelar','dlg.close()')+btn('Confirmar cambio','applyProfile('+i+')','primary')+'</div>')
+}
+function applyProfile(i){
+if(!people[i]||i===who||role!==0||(who>=0&&!dlg.open))return
+try{
+if(localStorage.getItem('poutada1')==null)localStorage.setItem('poutada1',JSON.stringify(S))
+localStorage.setItem(profileKey,workerIds[i])
+}catch{alert('No se pudo recordar el perfil. Comprueba el nombre al volver a abrir.')}
+who=i;dlg.close();view(0)
+}
+let role=0,who=remembered(),S=null
+try{S=JSON.parse(localStorage.getItem('poutada1')||'null')}catch{document.body.innerHTML='<main><h1>No se pueden leer los registros locales</h1><p>Comprueba el almacenamiento del navegador. Conserva los datos y vuelve a abrir la aplicación.</p></main>';throw Error('Lectura local fallida')}
+function seed(){return {rate:40,cat:[...cat],log:[],jobs:[['Remolino',0,0,3,6140,1],['Pitón I',1,1,1,2700,1],['Azur',2,2,2,2150,1],['Costero',3,3,0,0,0],['Acuario',4,0,4,0,0],['Lulatín',8,0,0,0,0],['Santiaguiño',5,1,3,3600,2],['Mar da Abra',7,0,1,3600,3]].map(([boat,k,u,h,s,z],i)=>({boat,t:cat[k],u,h,s,z,start:z==1?Date.now():0,issues:i==6?[{note:'Tornillos bloqueados. Hay que desmontar el soporte.',extra:1,status:'Pendiente',rate:40}]:[],history:[],rate:40}))}}
+S??=seed()
+const J=i=>S.jobs[i],sec=j=>j.s+(j.start?Math.floor((Date.now()-j.start)/1000):0),clock=s=>[Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(x=>String(x).padStart(2,'0')).join(':'),eu=n=>n.toLocaleString('es-ES',{style:'currency',currency:'EUR'}),plan=j=>j.h+j.issues.reduce((n,x)=>n+(x.status=='Aceptada'?x.extra:0),0),ot=i=>'OT-'+(27041+i),btn=(t,a,c='')=>'<button type=button class="'+c+'" onclick="'+a+'">'+t+'</button>',opts=(arr,n)=>arr.map((t,i)=>'<option value="'+i+'" '+(n==i?'selected':'')+'>'+esc(t)+'</option>').join(''),row=(a,b)=>'<div class="row line"><div>'+a+'</div>'+b+'</div>',pick=(t,id,arr,n)=>'<label>'+t+'<select id="'+id+'">'+opts(arr,n)+'</select></label>',num=(t,id,n)=>'<label>'+t+'<input id="'+id+'" type=number min=0 step=any required value="'+n+'"></label>',val=id=>$(id).value.trim(),money=()=>role>=2,stamp=()=>new Date().toLocaleString('es-ES')
+function save(msg){if(msg)S.log.unshift(stamp()+' · '+roles[role]+' · '+msg);try{localStorage.setItem('poutada1',JSON.stringify(S))}catch{alert('Sin espacio local. Los últimos cambios solo duran esta sesión.')}dlg.close();render()}
+function view(i){role=+i;render();scrollTo(0,0)}
+function pop(t,body,action,label='Guardar'){mic?.abort();mic=null;dlg.innerHTML='<div class=row><h2>'+t+'</h2>'+btn('×','dlg.close()')+'</div><form id=frm>'+body+(action?'<button class=primary style="width:100%;margin-top:14px">'+label+'</button>':'')+'</form>';if(action)$('frm').onsubmit=e=>{e.preventDefault();action()};dlg.showModal();dlg.scrollTop=0}
+const art='<svg class="art" viewBox="0 0 470 310" fill="none" stroke="#90e4d8"><defs><pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" opacity=".14"/></pattern></defs><rect width="100%" height="100%" fill="url(#g)"/><circle cx="256" cy="158" r="127" opacity=".25"/><circle cx="256" cy="158" r="105" opacity=".25"/><path d="M256 10v290M45 155h410" stroke-dasharray="4 6" opacity=".45"/><g stroke-width="2" transform="translate(0 10)"><path d="M62 164Q245 171 435 127L384 181Q365 200 330 202H91Z" fill="#146377"/><path d="M76 181Q295 185 420 140M124 165l29-48 61-1 48 41m-123 5 21-40h47l31 36m-66-36-8 39M128 115l90-6 22 5-102 5m47-9 10-53m-2 28h20M252 156l-21-26 78 17m-3 0 6-20 112-17-2 20m-52-12v20M63 166l-10-14H32l-7 38h30zM46 206h330m-289 8h202m26 0h35m-260 8h58m24 0h81"/><path d="M298 162l82-15-23 15-61 7Z" fill="#90e4d8"/></g></svg>'
+function tick(){document.querySelectorAll('[data-i]').forEach(e=>{let j=J(e.dataset.i);e.textContent=clock(sec(j))});let a=S.jobs.find(j=>j.u==who&&j.start);if($('limit')&&a){let v=plan(a)?100*sec(a)/3600/plan(a):0;$('limit').textContent=v>=100?'Revisar tiempo previsto':v>=90?'Avisar al responsable':v>=75?'Queda menos del 25 %':''}}
+setInterval(tick,1000)
+const timer=i=>'<span data-i="'+i+'"></span>',name=i=>'<b>'+esc(J(i).boat)+'</b><div class=sub>'+esc(J(i).t)+' · '+ot(i)+'</div>',button=i=>btn('Ver orden','detail('+i+')'),status=j=>j.billed?'Facturada':technical(j)?'Pendiente de revisión · Incidencia':j.z===4?'Pendiente de revisión · Cierre':j.z==1&&!j.start?'Pausada':states[j.z]
+paths.push("M6 4v16l13-8Z")
+function menu(){pop('Cambiar vista',roles.map((t,i)=>row(t,btn('Abrir','dlg.close();view('+i+')'))).join('')+btn('Guía de prueba','guide()'))}
+function groupList(z){pop(z===4?'En revisión':'Finalizadas',S.jobs.map((j,i)=>j.z===z?row(name(i),button(i)):'').join('')||'<p>Ninguna tarea en esta sección.</p>')}
+function tasks(begin){
+let list=(k)=>S.jobs.map((j,i)=>j.u!=who||!k(j)?'':row(name(i)+'<span class=pill>'+status(j)+'</span>',begin&&j.z<2?btn('Empezar','startJob('+i+')','primary'):button(i))).join('')
+let body=begin?list(j=>j.z<2):[['Disponibles',j=>j.z<2],['En espera',j=>j.z===2],['En revisión',j=>j.z===4],['Finalizadas',j=>j.z===3]].map(([t,k])=>'<h3 style="margin-top:20px">'+t+'</h3>'+(list(k)||'<p>Ninguna</p>')).join('')
+pop(begin?'¿En qué barco?':'Mis tareas',body+'<div class=actions>'+btn('Trabajo interno','internal()')+'</div>')}
+function daySummary(){let r=sheets(day())[people[who]];pop('Horas de hoy',r.slice(5,-1).map(x=>row(esc(x[1])+' · '+esc(x[2]),x[3]+' h')).join('')+row('Total',r.at(-1)[3].sum.toFixed(2)+' h'))}
+function lastIndex(mine){return mine.filter(i=>J(i).z>=3).sort((a,b)=>Number(technical(J(b)))-Number(technical(J(a)))||(J(b).events.at(-1)?.[0]||0)-(J(a).events.at(-1)?.[0]||0))[0]}
+function lastResult(mine){
+let i=lastIndex(mine)
+if(i==null)return '<h1>'+people[who]+'</h1><p>Elige tu siguiente trabajo</p>'
+let j=J(i);return '<h1>'+esc(j.boat)+'</h1><p>'+esc(j.t)+' · '+clock(j.s)+'</p><span class="'+(j.z===4?'pill warn':'pill')+'" style="font-size:16px">'+(j.z===4?'En revisión · Borja':'✓ Finalizada')+'</span>'}
+function hoursList(){pop('Mis horas',S.jobs.map((j,i)=>j.u==who&&sec(j)?row(name(i),button(i)):'').join('')+'<div class=actions>'+btn('Añadir horas','manual()')+'</div>')}
+const day=(ms=Date.now())=>{let d=new Date(ms);return new Date(ms-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+function init(j){j.mat??=[];j.events??=[];j.spans??=j.s?[[day(),j.s,'Saldo inicial de demo']]:[]}
+function span(j,a,b){let rows=[];while(a<b){let next=new Date(a);next.setHours(24,0,0,0);let end=Math.min(b,+next);rows.push([day(a),(end-a)/1000,'Contador']);a=end}return rows}
+function materials(i){let j=J(i);return '<div class=panel><h3>Materiales</h3>'+j.mat.map((m,k)=>row('<b>'+esc(m.name)+'</b><p>'+m.q+' '+esc(m.unit)+' · '+m.type+'</p><div class=sub>'+people[m.u]+' · '+m.date+' · '+m.state+'</div>',btn('Editar','matForm('+i+','+k+')'))).join('')+btn('＋ Añadir material','matForm('+i+')','primary')+'</div>'}
+const types=['Usado','Previsto'], checks=['Por revisar','Revisado','Descartado']
+function matForm(i,k=-1){
+let m=J(i).mat[k],ids=i<0?choices():[i]
+pop('Materiales',jobPick(ids)+pick('¿Ya se ha utilizado?','kind',['Sí, ya se usó','Todavía se necesita'],m?types.indexOf(m.type):0)+'<label>¿Qué material? <input placeholder="Ej. patente azul" required id=matname value="'+esc(m?.name)+'"></label>'+num('¿Cuánto?','qty',m?.q??1)+'<label>¿En qué medida? <input list=medidas placeholder="Botes, litros, piezas…" id=unit required value="'+esc(m?.unit||'ud')+'"></label>'+(money()?pick('¿Qué ha hecho Chefa con este apunte?','state',['Pendiente de revisar','Ya lo he revisado','Descartar este apunte'],m?checks.indexOf(m.state):0)+'<p>Revisarlo no significa que se haya facturado.</p>':''),()=>{
+if(+val('qty')<=0||!val('matname')||!val('unit'))return alert('Revisa el material y la cantidad')
+let x={...m,date:m?.date||day(),u:m?.u??J(i).u,q:+val('qty'),unit:val('unit'),name:val('matname'),type:types[+val('kind')],state:money()?checks[+val('state')]:checks[0]}
+if(m)J(i).mat[k]=x;else J(i).mat.push(x)
+change(i,'Material · '+(m?m.q+' '+m.unit+' '+m.name+' → ':'')+x.q+' '+x.unit+' '+x.name+' · '+x.type+' · '+x.state);detail(i)})}
+function parseMat(text){
+let t=text.toLowerCase().trim().replace(/[.。]$/,'').replace(/(\d),(\d)/g,'$1.$2'),re=/\b(usé|use|usado|utilicé|utilice|utilizado|gasté|gastado|consumí|necesito|necesitamos|hace falta|materiales?|puse|he puesto|preciso|necesitaré)\b/i
+let v=t.match(/(?:^|\s)(usé|use|usado|utilicé|utilice|utilizado|gasté|gastado|consumí|necesito|necesitamos|hace falta|materiales?|puse|he puesto|preciso|necesitaré)(?=\s|:)/)
+if(!v)return []
+let type=+(/neces|falta|preciso/.test(v[1])),items=t.slice(v.index+v[0].length).replace(/^[: ]+/,'').split(/\s+y\s+|,\s*/)
+return items.map(s=>{let sub=parseMat(s);if(sub.length)return sub[0];let a=s.match(/^(\d+(?:\.\d+)?|un|una|uno|dos|tres|cuatro|cinco|seis|media|medio)\s+(.+)/),n=a?.[2]||s,u=n.match(/^(botes?|litros?|metros?|kilos?|latas?|tubos?|rollos?|unidades?|envases?|kg|ml|l)\s+(?:de )?(.+)/);return {type,q:a?({un:1,una:1,uno:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6,medio:.5,media:.5}[a[1]]||Number(a[1])):'',unit:u?.[1]||'ud',name:u?.[2]||n}})}
+let draft=[],mic
+function propose(t,n){
+draft=parseMat(t);if(!draft.length)return false
+let ids=choices();if(n<0)n=ids.findIndex(i=>J(i).start)
+$('proposal').innerHTML='<h3>Revisar materiales</h3>'+jobPick(ids)+draft.map((m,k)=>'<div class=panel>'+pick('¿Ya se ha utilizado?','type'+k,['Sí, ya se usó','Todavía se necesita'],m.type)+'<label>¿Qué material? <input placeholder="Ej. patente azul" id="m'+k+'" value="'+esc(m.name)+'"></label>'+num('¿Cuánto?','q'+k,m.q)+'<label>¿En qué medida? <input list=medidas placeholder="Botes, litros, piezas…" id="u'+k+'" value="'+esc(m.unit)+'"></label></div>').join('')+btn('Guardar en la orden','storeMats()','primary');$('order').selectedIndex=n;$('speech').oninput=()=>$('proposal').innerHTML='';return true}
+function storeMats(){if(!val('order'))return alert('Elige el barco');let i=choices()[+val('order')],items=draft.map((m,k)=>({date:day(),u:who,type:types[+val('type'+k)],q:+val('q'+k),unit:val('u'+k),name:val('m'+k),state:checks[0],source:val('speech')}))
+if(items.some(m=>!m.name||!m.unit||!(m.q>0)))return alert('Completa cantidades, unidades y materiales')
+J(i).mat.push(...items);change(i,'Materiales · '+val('speech'));pop('Materiales guardados',name(i)+materials(i))}
+function listen(){
+let R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return
+try{mic?.abort();let r=mic=new R;r.lang='es-ES';r.onresult=e=>{if(mic===r&&$('speech')){$('speech').value=e.results[0][0].transcript;interpret()}};r.onerror=()=>{if(mic===r&&$('hint'))$('hint').textContent='Usa el dictado del teclado o escribe.'};r.onend=()=>{if(mic===r&&$('hint')&&$('hint').textContent=='Escuchando…')$('hint').textContent='Revisa el texto.'};r.start();$('hint').textContent='Escuchando…'}catch{}}
+function office(){let l=[];S.jobs.forEach((j,i)=>j.mat.forEach((m,k)=>{if(m.state==checks[0])l.push(row('<b>'+esc(j.boat)+' · '+ot(i)+'</b><p>'+m.type+' · '+m.q+' '+esc(m.unit)+' '+esc(m.name)+'</p>',btn('Revisar','matForm('+i+','+k+')')))}));return '<div class=panel><h2>Registro diario de horas</h2><p>Una hoja por trabajador y materiales aparte. Solo datos de este dispositivo. Presupuestos y facturas en Golden.</p><div class=actions><input aria-label="Fecha del parte" type=date id=report value="'+day()+'">'+btn('Descargar registro de horas','daily()','primary')+'</div></div><div class=panel><h2>Materiales por revisar · '+l.length+'</h2>'+l.join('')+'<p>Previsto para presupuestar · Usado para revisar antes de facturar.</p></div>'}
+function sheets(date){
+let book={},dateText=date.split('-').reverse().join('/'),month=new Date(date+'T12:00:00').toLocaleString('es-ES',{month:'long'}).toUpperCase()+'/'+date.slice(0,4);for(let u of [1,2,3,0])book[people[u]]=[[],['MES',month],['TRABAJADOR',people[u].toUpperCase()],[],['DÍA','EMBARCACIÓN','TRABAJOS REALIZADOS','HORAS TRABAJADAS']];let orders=[['Fecha','Orden','Barco','Tarea','Persona','Horas del día','Estado actual']],mat=[['Fecha','Orden','Barco','Persona','Tipo','Material','Cantidad','Unidad','Control','Texto original']],log=[['Fecha','Orden','Barco','Hora local','Registro']]
+S.jobs.forEach((j,i)=>{let base=[date,ot(i),j.boat],h=j.spans.concat(j.start?span(j,j.start,Date.now()):[]).filter(r=>r[0]==date).reduce((a,r)=>a+r[1],0),found=false
+for(let m of j.mat)if(m.date==date){found=true;mat.push([...base,people[m.u],m.type,m.name,m.q,m.unit,m.state,m.source||'Manual'])}
+for(let e of j.events)if(day(e[0])==date){found=true;log.push([...base,new Date(e[0]).toLocaleTimeString('es-ES'),e[1]])}
+if(h>0){let notes=(j.notes||[]).filter(r=>r[0]==date&&r[1]).map(r=>r[1]);book[people[j.u]].push([dateText,j.boat,[j.t,...notes].join(' · '),Math.round(h/3.6)/1000])}
+if(h||found)orders.push([...base,j.t,people[j.u],Math.round(h/3.6)/1000,status(j)])})
+for(let rows of Object.values(book)){if(rows.length==5)rows.push([dateText,'','Sin horas registradas','']);rows.push(['','','TOTAL DEL DÍA',{sum:rows.slice(5).reduce((a,r)=>a+Number(r[3]),0)}])}
+return {...book,Materiales:mat,Actividad:log}}
+function workbook(data){
+let files={},base='http://schemas.openxmlformats.org/',ns=base+'spreadsheetml/2006/main',rel=base+'officeDocument/2006/relationships',rels=x=>'<Relationships xmlns="'+base+'package/2006/relationships">'+x+'</Relationships>',mime='application/vnd.openxmlformats-officedocument.spreadsheetml.',tabs='',links='',ct=''
+files['_rels/.rels']=rels('<Relationship Id="rId1" Type="'+rel+'/officeDocument" Target="xl/workbook.xml"/>')
+Object.entries(data).forEach(([name,rows],idx)=>{let id=idx+1,path='worksheets/sheet'+id+'.xml'
+tabs+='<sheet name="'+name+'" sheetId="'+id+'" r:id="rId'+id+'"/>'
+links+='<Relationship Id="rId'+id+'" Type="'+rel+'/worksheet" Target="'+path+'"/>'
+ct+='<Override PartName="/xl/'+path+'" ContentType="'+mime+'worksheet+xml"/>'
+let worker=idx<4,head=worker?5:1,widths=worker?[19,29,69,26]:rows[0].map(t=>/Texto|Registro/.test(t)?65:/Material/.test(t)?36:19)
+files['xl/'+path]='<worksheet xmlns="'+ns+'"><sheetViews><sheetView workbookViewId="0" showGridLines="0"><pane ySplit="'+head+'" topLeftCell="A'+(head+1)+'" state="frozen"/></sheetView></sheetViews><cols>'+widths.map((v,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+v+'" customWidth="1"/>').join('')+'</cols><sheetData>'+rows.map((r,y)=>'<row r="'+(y+1)+'" ht="'+(r.length?Math.max(28,...r.map((v,k)=>16*Math.ceil(String(v).length/(widths[k]-5)))):9)+'" customHeight="1">'+r.map((v,k)=>{let c='<c r="'+String.fromCharCode(65+k)+(y+1)+'" s="'+(y+1==head?1:worker&&y==rows.length-1?3:y%2?2:0)+'"';return typeof v=='object'?c+'><f>SUM(D6:D'+y+')</f><v>'+v.sum+'</v></c>':typeof v=='number'?c+'><v>'+v+'</v></c>':c+' t="inlineStr"><is><t>'+esc(v).replace(/[\x00-\x08\x0b-\x1f]/g,'')+'</t></is></c>'}).join('')+'</row>').join('')+'</sheetData><autoFilter ref="A'+head+':'+String.fromCharCode(64+widths.length)+(rows.length-Number(worker))+'"/><pageSetup orientation="landscape" paperSize="9" fitToWidth="1"/></worksheet>'})
+links+='<Relationship Id="style" Type="'+rel+'/styles" Target="styles.xml"/>'
+ct+='<Override PartName="/xl/styles.xml" ContentType="'+mime+'styles+xml"/>'
+files['xl/styles.xml']='<styleSheet xmlns="'+ns+'"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><color rgb="FFFFFFFF"/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>'+['10364B','EBF5F6','00796C'].map(v=>'<fill><patternFill patternType="solid"><fgColor rgb="FF'+v+'"/></patternFill></fill>').join('')+'</fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4">'+[0,2,3,4].map((v,i)=>'<xf numFmtId="0" fontId="'+(i%2)+'" fillId="'+v+'" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>').join('')+'</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'
+files['xl/workbook.xml']='<workbook xmlns="'+ns+'" xmlns:r="'+rel+'"><sheets>'+tabs+'</sheets></workbook>'
+files['xl/_rels/workbook.xml.rels']=rels(links)
+files['[Content_Types].xml']='<Types xmlns="'+base+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="'+mime+'sheet.main+xml"/>'+ct+'</Types>'
+let out=[],central=[],enc=new TextEncoder(),w=n=>[n&255,n>>>8&255],l=n=>[...w(n),...w(n>>>16)],count=0
+for(let [path,xml] of Object.entries(files)){let b=enc.encode(xml),n=enc.encode(path),crc=-1;for(let v of b){crc^=v;for(let j=0;j<8;j++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}
+let h=[20,0,0,0,0,0,0,0,33,0,...l(~crc),...l(b.length),...l(b.length),...w(n.length),0,0]
+central.push(80,75,1,2,20,0,...h,...Array(10).fill(0),...l(out.length),...n);out.push(80,75,3,4,...h,...n);for(let v of b)out.push(v);count++}
+return new Uint8Array([...out,...central,80,75,5,6,0,0,0,0,...w(count),...w(count),...l(central.length),...l(out.length),0,0])}
+let exportData,exportUrl
+function notice(title,msg){pop(title,'<p>'+esc(msg)+'</p>'+btn('Cerrar','dlg.close()'))}
+function daily(){
+ const d=val('report')
+ if(!d||$('report').validity?.valid===false)return notice('Falta la fecha','Selecciona una fecha para el registro.')
+ try{
+ const book=sheets(d)
+ exportFile('Registro_Horas_'+d+'.xlsx',()=>new Blob([workbook(book)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),book)
+ }catch{notice('No se pudo preparar el parte','Revisa la fecha y los registros. Los datos se conservan.')}
+}
+function safeCell(v){return String(v??'').replace(/^[\s]*[=+@-]/,"'$&")}
+function exportFile(name,build,book){
+ exportData={name,book}
+ if(exportUrl)URL.revokeObjectURL(exportUrl)
+ exportUrl=null
+ try{exportData.blob=build();exportUrl=URL.createObjectURL(exportData.blob)}catch{}
+ const links=exportUrl?'<p style="overflow-wrap:anywhere"><b>'+esc(name)+'</b></p><p id=delivery role=status>Archivo preparado. Comprueba Descargas. Si no aparece, usa otra opción.</p><div class=actions><a id=fileLink class=primary style="display:inline-block;padding:12px;border-radius:10px;background:#06675d;color:white" download="'+esc(name)+'" href="'+esc(exportUrl)+'">Descargar de nuevo</a>'+(typeof window.showSaveFilePicker==='function'?btn('Guardar como…','saveAsFile()'):'')+'</div>':'<p>No se pudo generar el archivo. Puedes copiar los datos.</p>'
+ pop('Exportación',links+'<h3>Copiar a Excel</h3>'+pick('Hoja','tabCopy',Object.keys(book),0)+'<textarea aria-label="Datos para Excel" id=copyRows readonly rows=4></textarea>'+btn('Seleccionar datos','selectRows()')+'<p>Selecciona los datos, copia y pega en A1. Para varias hojas, repite con cada una.</p>'+btn('Cerrar','dlg.close()'))
+ $('tabCopy').onchange=fillRows;fillRows()
+ if(exportUrl)try{$('fileLink').click()}catch{$('delivery').textContent='Descarga bloqueada. Prueba otra opción.'}
+}
+function fillRows(){
+ const rows=Object.values(exportData.book)[+$('tabCopy').value||0]
+ $('copyRows').value=rows.map(row=>row.map(v=>safeCell(v?.sum??v).replace(/[\r\n\t]+/g,' ')).join('\t')).join('\n')
+}
+function selectRows(){$('copyRows').focus();$('copyRows').select()}
+async function saveAsFile(){
+ const {name,blob}=exportData,info=$('delivery')
+ try{
+ const handle=await window.showSaveFilePicker({suggestedName:name})
+ const out=await handle.createWritable();await out.write(blob);await out.close()
+ info.textContent='Archivo guardado.'
+ }catch(e){info.textContent=e.name==='AbortError'?'Guardado cancelado.':'Guardado no disponible aquí. Prueba a copiar los datos.'}
+}
+
+function technical(j){return j.z===4&&j.issues.at(-1)?.status==='Revisión técnica'}
+function flagIssue(j,x){stop(j);j.z=4;j.ready=false;x.status='Revisión técnica';j.reason='Incidencia · '+x.note+' (+'+x.extra+' h)'}
+function sendOffice(i){
+let j=J(i),x=j.issues.at(-1);if(role!==1||!technical(j)||!x.extra)return
+x.status='Pendiente';x.checked=true;j.z=2;j.reason='Pendiente de autorización';change(i,'Borja revisó la incidencia. En espera de autorización · '+x.extra+' h')}
+function render(){S.jobs.forEach(init)
+if(role===0&&who<0){
+document.body.classList.toggle('simple',true)
+$('side').innerHTML=brand+'<small>Prototipo · v0.8.2</small>'+btn('Vistas de prueba','menu()')
+$('mobile').innerHTML=brand+btn('Vistas ☰','menu()','profile')
+$('topbar').innerHTML=''
+$('app').innerHTML='<div class=worker><h1>¿Quién eres?</h1><p>Elige tu nombre para abrir Mi jornada.</p>'+identities()+'<p>Este navegador recordará tu perfil.</p><p>Podrás cambiarlo tocando tu nombre.</p><small>Prototipo v0.8.2 · Sin contraseña · Solo datos de prueba</small></div>'
+return}
+for(let j of S.jobs){let x=j.issues.at(-1);if(j.z===2&&x?.status==='Pendiente'&&!x.checked&&!x.proof)flagIssue(j,x);if(j.z===1&&!j.start&&(j.ready||/^Intervención finalizada/.test((j.history.at(-1)||'').split(' · ')[1]||'')))routeEnd(j);j.ready=false}
+$('side').innerHTML=brand+'<small>Espacio de trabajo</small>'+roles.map((t,i)=>btn(ic(i)+t,'view('+i+')',i==role?'on':'')).join('')+'<div style="margin-top:auto"></div>'+btn('Guía de prueba','guide()')+'<small>Taller · v0.8.2</small>'
+$('mobile').innerHTML=brand+'<select aria-label="Cambiar vista" onchange="view(this.value)">'+opts(roles,role)+'</select>'
+let jobs=S.jobs,ids=jobs.map((j,i)=>i),mine=ids.filter(i=>J(i).u==who),a=mine.find(i=>J(i).start),j=J(a),pending=ids.filter(i=>J(i).z==2)
+$('topbar').innerHTML='<div><button class=pill onclick="guide()">v0.8.2 · Guía de prueba</button></div>'+(role?'<b>'+['','Borja · Jefe de taller','Chefa · Oficina','Fernando · Gerencia','Gonzalo y Fer'][role]+'</b>':'')
+let html='<div class=row><div><h1>'+['Hola, '+people[who],'Tablero del taller','Órdenes y materiales','Resumen del taller','Configuración'][role]+'</h1><p>'+['Tu jornada en el taller','Asigna y revisa las intervenciones','Preparación del parte para Chefa','Actividad y costes laborales simulados','Catálogo y datos de prueba'][role]+'</p></div>'+(role==0?btn(ic(5)+' Registrar por voz','voice()','primary'):role<3?btn('＋ Nueva orden','create()','primary'):'')+'</div>'
+document.body.classList.toggle('simple',role===0)
+if(!role){
+let person=btn('<b>'+people[who]+'</b><small>Cambiar</small>','switchProfile()','profile')
+$('mobile').innerHTML='<div role=button style="display:flex;align-items:center;gap:8px" tabindex=0 aria-label="Menú de vistas" onclick="menu()" onkeydown="if(event.keyCode==13)menu()">'+brand+' ☰</div>'+person
+let paused=mine.find(i=>J(i).z==1&&!J(i).ready&&!J(i).start)
+let active=j||J(paused)
+html='<div class=worker><div class=desktopPerson>'+person+'</div>'+(active?'<h1>'+esc(active.boat)+'</h1><p>'+esc(active.t)+'</p><div class=time>'+(j?timer(a):'En pausa')+'</div><b id=limit></b>':lastResult(mine))+'</div><div class=quad>'+(!choices().length&&mine.some(i=>J(i).z>=3)?btn(ic(8)+'Ver orden','detail('+lastIndex(mine)+')','talk'):btn(ic(5)+'Hablar','voice()','talk'))+(j?btn(ic(7)+'Pausar','pause('+a+')','hold')+btn(ic(9)+'Avisar','issue('+a+')','flag')+btn(ic(8)+'Terminar','finish('+a+')','done'):(choices().length?btn(ic(10)+(active?'Reanudar':'Otra tarea'),active?'startJob('+paused+')':'tasks(true)','done'):btn(ic(6)+'Interno','internal()','done'))+btn(ic(2)+'Tareas','tasks(false)','hold')+(choices().length?btn(ic(0)+'Horas','hoursList()','flag'):btn(ic(0)+'Horas','daySummary()','flag')))+'</div>'
+}
+if(role==1)html+='<div class=actions>'+btn('En revisión · '+jobs.filter(j=>j.z===4).length,'groupList(4)','warn')+btn('Finalizadas · '+jobs.filter(j=>j.z===3).length,'groupList(3)','primary')+'</div><div class=board>'+[0,1,2,4,3].map(k=>{let t=states[k],l=ids.filter(i=>J(i).z==k);return '<div><h3>'+t+' · '+l.length+'</h3>'+l.map(i=>'<div class=panel><small>'+ot(i)+'</small><h2>'+esc(J(i).boat)+'</h2><p>'+esc(J(i).t)+'</p><span class=pill>'+people[J(i).u]+'</span><div class=sub>'+status(J(i))+' · '+timer(i)+'</div>'+(k===4?'<p class=sub>'+esc(J(i).reason)+'</p>'+btn(technical(J(i))?'Revisar incidencia':'Revisar cierre','detail('+i+')','warn'):button(i))+'</div>').join('')+'</div>'}).join('')+'</div>'
+if(role==2)html+=office();if(role==2||role==3){
+let total=jobs.reduce((n,j)=>n+sec(j)*cost[j.u]/3600,0)
+html+='<div class=stats>'+[['En curso',jobs.filter(j=>j.start).length],['En espera',pending.length],['Por facturar',jobs.filter(j=>j.z==3&&!j.billed).length],['Coste laboral',eu(total)]].map(([t,n])=>'<div class=panel><p>'+t+'</p><b>'+n+'</b></div>').join('')+'</div>'
+if(pending.length)html+='<div class=panel><h2>Autorizaciones pendientes</h2>'+pending.map(i=>row(name(i),btn('Revisar ampliación','review('+i+')','warn'))).join('')+'</div>'
+html+='<div class=panel><h2>'+ (role==2?'Órdenes de trabajo':'Control por intervención')+'</h2>'+ids.map(i=>{let j=J(i);return row(name(i)+'<div class=sub>'+people[j.u]+' · '+status(j)+'</div>','<div>'+timer(i)+' / '+(plan(j)?plan(j)+' h':'Sin previsión')+'　'+eu(sec(j)*cost[j.u]/3600)+' coste　'+button(i)+'</div>')}).join('')+'</div>'}
+if(role==4)html+='<div class=grid><div class=panel><h2>Tareas estandarizadas</h2>'+btn('＋ Añadir tarea','addTask()')+S.cat.map(t=>row(esc(t),'')).join('')+'</div><div><div class=panel><h2>Revisión de Borja</h2><p>Incidencia o exceso de ambos límites</p>'+btn((S.percent??25)+' % y '+(S.minutes??30)+' min · Editar','limits()')+'</div><div class=panel><h2>Tarifa de nuevas órdenes</h2>'+btn(S.rate+' €/h · Editar','rate()')+'<p>Costes ficticios por hora</p>'+people.map((p,i)=>row(p,eu(cost[i]))).join('')+'</div><div class=panel><h2>Pruebas</h2>'+btn('Exportar CSV','csv()')+btn('Restablecer demo','resetDemo()','warn')+(hasBackup()?btn('Recuperar copia','resetDemo(true)'):'')+'</div></div></div><div class=panel><h2>Historial de cambios</h2>'+S.log.map(t=>row(esc(t),'')).join('')+'</div>'
+$('app').innerHTML=html;tick()}
+function stop(j){if(j.start)j.spans.push(...span(j,j.start,Date.now()));j.s=sec(j);j.start=0}
+function change(i,m){J(i).events.push([Date.now(),m]);J(i).history.push(stamp()+' · '+m);save(ot(i)+' · '+m)}
+function pause(i){stop(J(i));change(i,'Pausa')}
+function startJob(i,approved=false){let j=J(i);if(!j||j.z>=2)return;let other=S.jobs.find(x=>x.u==j.u&&x.start);if(other){if(other==j)return;if(!approved)return ask('Cambiar trabajo','¿Pausar '+other.boat+' y empezar '+j.boat+'?',()=>startJob(i,true));stop(other);other.history.push(stamp()+' · Pausa por cambio')}j.ready=false;j.start=Date.now();j.z=1;change(i,'Inicio · '+people[j.u])}
+function reason(j){
+let r=[],base=plan(j)*3600,extra=sec(j)-base
+if(j.issues.length)r.push(j.issues.length===1?'1 incidencia':j.issues.length+' incidencias')
+if(base>0&&extra>0&&extra*100>=base*(S.percent??25)&&extra>=(S.minutes??30)*60)r.push('Exceso de '+clock(Math.floor(extra))+' sobre '+plan(j)+' h previstas')
+return r.join(' · ')}
+function routeEnd(j){j.ended=Date.now();j.ready=false;j.reason=reason(j);j.z=j.reason?4:3}
+function finish(i){let j=J(i);if(j.z>=2)return;let why=reason(j)
+pop('Terminar · '+esc(j.boat),'<label>¿Qué has hecho? (aparecerá en el registro de horas)<textarea id=note></textarea></label><p>'+(why?'Borja revisará la tarea. '+why:'Se cerrará directamente si sigue dentro del límite de revisión.')+'</p>',()=>{
+stop(j);(j.notes??=[]).push([day(),val('note')]);routeEnd(j);change(i,(j.z==4?'En revisión · '+j.reason:'Cierre automático')+' · '+val('note'))},why?'Enviar a Borja':'Terminar')}
+function closeJob(i){let j=J(i);if(role!==1||j.z!==4||technical(j))return;j.ready=false;j.z=3;change(i,'Borja validó el cierre · '+j.reason)}
+function backJob(i){if(role!==1||J(i).z!==4)return;pop('Devolver al taller','<label>Instrucciones para continuar sin ampliar el presupuesto<textarea id=note required></textarea></label>',()=>{if(technical(J(i)))J(i).issues.at(-1).status='Revisada sin ampliación';J(i).z=1;J(i).ready=false;change(i,'Devuelta por Borja · '+val('note'))},'Devolver a '+people[J(i).u])}
+function limits(){pop('Revisión de Borja',num('Exceso mínimo (%)','pct',S.percent??25)+num('Exceso mínimo (minutos)','mins',S.minutes??30)+'<p>Se deben alcanzar ambos límites. Cualquier incidencia activa la revisión. Los cambios se aplican a los próximos cierres.</p>',()=>{S.percent=+val('pct');S.minutes=+val('mins');save('Umbral de revisión · '+S.percent+' % y '+S.minutes+' min')})}
+function detail(i){let j=J(i);pop(ot(i)+' · '+esc(j.boat),'<h3>'+esc(j.t)+'</h3><span class=pill>'+status(j)+'</span>'+row(people[j.u],clock(sec(j)))+row('Previsión inicial',j.h?j.h+' h':'Sin estimación')+row('Previsión actual',plan(j)?plan(j)+' h':'Sin estimación')+(money()?row('Presupuesto inicial · sin IVA',j.h?eu(j.h*j.rate):'Por definir')+row('Presupuesto actualizado',j.h?eu(plan(j)*j.rate):'Por definir')+row('Coste laboral',eu(sec(j)*cost[j.u]/3600))+(j.billed?row('Facturado',eu(j.billed.sum)+' · '+esc(j.billed.info)):''):'') +(j.z===4?'<p class=panel><b>Motivo de revisión</b><br>'+esc(j.reason)+'</p>':'')+materials(i)+j.issues.map(x=>'<div class=panel><b>'+x.status+' · +'+x.extra+' h</b><p>'+esc(x.note)+'</p>'+(x.img?'<img src="'+x.img+'">':'')+esc(x.proof)+'</div>').join('')+'<div class=actions>'+(j.z<2?btn('Incidencia','issue('+i+')','warn')+(j.start?btn('Pausar','pause('+i+')'):btn('Iniciar','startJob('+i+')','primary')):'')+(role==1&&j.z===4?(technical(j)?(j.issues.at(-1).extra?btn('Pasar a Oficina para autorización','sendOffice('+i+')','primary'):''):btn('Validar y cerrar','closeJob('+i+')','primary'))+btn('Devolver al taller','backJob('+i+')'):'')+(role==1&&j.z<2?(j.start||j.s?btn('Terminar','finish('+i+')'):'')+(!j.s&&!j.start?btn('Asignar','assign('+i+')'):''):'')+(j.z==2&&money()?btn('Revisar','review('+i+')'):'')+'</div>'+j.history.map(t=>row(esc(t),'')).join(''));tick()}
+function assign(i){pop('Asignar',pick('Persona','worker',people,J(i).u),()=>{J(i).u=+val('worker');change(i,'Asignación a '+people[J(i).u])})}
+function issue(i,text=''){pop('Registrar incidencia','<b>'+esc(J(i).boat)+'</b>'+pick('Motivo','reason',['Acceso difícil','Corrosión','Avería adicional','Repuesto pendiente','Otra observación'],0)+'<label>Qué ha ocurrido<textarea required id=note>'+esc(text)+'</textarea></label>'+num('Horas adicionales previstas','extra',0)+'<label>Foto opcional · solo datos de prueba<input type=file accept="image/*" id=photo></label><p>El contador se pausará y Borja revisará la incidencia, incluso si indicas 0 h.</p>',async()=>{let j=J(i),extra=+val('extra'),x={note:$('reason').selectedOptions[0].text+' · '+val('note'),extra,rate:j.rate,status:extra?'Pendiente':'Anotada'},file=$('photo').files[0];if(file){try{let im=await createImageBitmap(file),c=document.createElement('canvas'),k=Math.min(1,640/Math.max(im.width,im.height));c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);x.img=c.toDataURL('image/jpeg',.65)}catch{return alert('Prueba con JPEG o PNG')}}if(j.z>=2)return;j.issues.push(x);flagIssue(j,x);change(i,'Incidencia · '+x.note)},'Guardar incidencia')}
+function review(i){if(!money()||J(i).z!==2)return;let j=J(i),x=j.issues.at(-1),v=x.extra*j.rate;pop('Revisar ampliación','<h3>'+esc(j.boat)+'</h3><p>'+esc(x.note)+'</p>'+(x.img?'<img src="'+x.img+'">':'')+row('Incremento sin IVA',eu(v))+'<label>Borrador · no se envía<textarea readonly>En '+esc(j.boat)+' se ha detectado lo siguiente. '+esc(x.note)+' Se estiman '+x.extra+' h adicionales por '+eu(v*1.21)+' con IVA.'+(j.h?' Total actualizado de mano de obra '+eu((plan(j)*j.rate+v)*1.21)+'.':'')+' ¿Autoriza la ampliación?</textarea></label>'+pick('Respuesta simulada','decision',['Pendiente','Aceptada','Rechazada'],0)+'<label>Canal y constancia de la respuesta<input required id=proof placeholder="Ej. WhatsApp de prueba"></label>',()=>{let n=+val('decision');x.status=['Pendiente','Aceptada','Rechazada'][n];x.proof=val('proof');if(n){j.z=n==1?1:0;if(n==2)j.history.push('Ampliación rechazada. Solo alcance inicial.')}change(i,x.status+' · '+x.proof)},'Registrar respuesta')}
+function bill(i){let j=J(i);pop('Factura de prueba',pick('Modalidad','mode',['Horas','Precio cerrado'],0)+num('Cantidad de horas o importe cerrado sin IVA','qty',(sec(j)/3600).toFixed(2))+'<label>Referencia y motivo del ajuste<input id=why required></label><p>El tiempo real se conserva.</p>',()=>{let q=+val('qty');j.billed={sum:+val('mode')?q:q*j.rate,info:(+val('mode')?'Cerrado':q+' h')+' · '+val('why')};change(i,'Factura simulada · '+j.billed.info)})}
+function add(b,t,u,h){S.jobs.push({boat:b,t,u,h,s:0,z:0,start:0,issues:[],history:[],rate:S.rate});save('Alta · '+b)}
+function create(){pop('Nueva orden','<label>Barco<input required id=boat></label>'+pick('Trabajo','task',S.cat,0)+pick('Asignar a','worker',people,0)+num('Previsión en horas · 0 si se desconoce','hours',0),()=>add(val('boat'),S.cat[+val('task')],+val('worker'),+val('hours')))}
+function ask(title,msg,action){pop(title,'<p>'+esc(msg)+'</p>'+btn('Cancelar','dlg.close()'),action,'Confirmar')}
+function internal(){
+ const active=S.jobs.find(j=>j.u===who&&j.start)
+ ask('Trabajo interno',(active?'Se pausará '+active.boat+'. ':'')+'¿Empezar un trabajo interno de taller?',()=>{add('Taller',cat[6],who,0);startJob(S.jobs.length-1,true)})
+}
+dlg.addEventListener('close',()=>{if(!dlg.open){mic?.abort();mic=null}});function choices(){return S.jobs.map((j,i)=>j.u==who&&j.z<2?i:-1).filter(i=>i>=0)}
+function jobPick(ids){return pick('Barco y trabajo','order',ids.map(i=>J(i).boat+' · '+J(i).t),0)}
+function manual(){let ids=choices();if(!ids.length)return alert('Sin órdenes abiertas');pop('Registro manual',jobPick(ids)+num('Horas adicionales','hours',1)+'<label>Tramo de hoy y motivo<input required id=note></label>',()=>{let i=ids[+val('order')];J(i).spans.push([day(),Math.round(+val('hours')*3600),'Manual']);J(i).s+=Math.round(+val('hours')*3600);change(i,'Registro manual +'+val('hours')+' h · '+val('note'))})}
+function voice(){let ids=choices();if(!ids.length)return alert('No hay órdenes disponibles');pop('Parte por voz','<p>Di «Usé un bote de patente» o «Necesito dos filtros». Usa el dictado del teclado si hace falta.</p><p id=hint>Solo datos de prueba. El navegador puede procesar la voz en la nube.</p><label>Transcripción<textarea id=speech placeholder="Empezar la patente del Acuario"></textarea></label>'+btn('Ejemplo de materiales','sampleMat()')+btn('Ejemplo de incidencia','example()')+'<div class=actions>'+btn('Interpretar','interpret()','primary')+'</div><div id=proposal></div>');if(window.SpeechRecognition||window.webkitSpeechRecognition)listen();else $('speech').focus()}
+function sampleMat(){mic?.abort();mic=null;$('speech').value='Usé un bote de patente y dos abrazaderas de acero';interpret()}
+function example(){$('speech').value='Incidencia en '+J(choices()[0]).boat+'. Acceso difícil, hay que desmontar el asiento. Dos horas más.';interpret()}
+function interpret(){let ids=choices(),t=val('speech'),low=t.toLowerCase(),n=ids.findIndex(i=>low.includes(J(i).boat.toLowerCase())),a=/incid|difícil|problema|acceso/.test(low)?2:/paus|parar/.test(low)?1:/termin|finaliz/.test(low)?3:0;if(propose(t,n))return;if(!/inici|empez|comenz|paus|parar|termin|finaliz|incid|difícil|problema|acceso/i.test(t)){$('proposal').textContent='Prueba con Usé, Necesito o Empezar seguido del nombre.';return}$('proposal').innerHTML=(n<0?'<p>Confirma el barco manualmente.</p>':'')+jobPick(ids)+pick('Acción','act',['Iniciar','Pausar','Incidencia','Finalizar'],a)+btn('Confirmar propuesta','acceptVoice()','primary');$('order').selectedIndex=n;$('speech').oninput=()=>$('proposal').innerHTML=''}
+function acceptVoice(){if(!$('order').value)return alert('Selecciona una orden');let i=choices()[+val('order')],a=+val('act'),t=val('speech');if((a==1||a==3)&&!J(i).start)return alert('Esta tarea no está en marcha');if(a==2){issue(i,t);if(/dos horas|2 horas/i.test(t))$('extra').value=2;return}J(i).history.push(t);[startJob,pause,issue,finish][a](i)}
+function rate(){pop('Editar tarifa',num('€/h sin IVA','rate',S.rate),()=>{S.rate=+val('rate');save('Tarifa actualizada')})}
+function addTask(){pop('Nueva tarea','<label>Nombre<input required id=task></label>',()=>{S.cat.push(val('task'));save('Tarea añadida')})}
+
+function hasBackup(){try{return !!localStorage.getItem(backupKey)}catch{return false}}
+function resetDemo(restore=false){
+ if(role!==4)return
+ const action=restore?'Recuperar copia':'Restablecer demo'
+ pop(action,'<p>'+(restore?'Se recuperará la copia anterior.':'Se sustituirán las órdenes, horas, materiales, fotos y ajustes de este navegador por los ejemplos iniciales.')+'</p><p>Se guardará una copia local del estado actual. Sustituirá la copia anterior si existe. Los contadores activos de una copia siguen acumulando tiempo.</p><label><input id=agreeReset style="width:auto" type=checkbox required> Entiendo el cambio y quiero continuar</label>'+btn('Cancelar','dlg.close()'),()=>{
+ if(role!==4||!dlg.open||!$('agreeReset').checked)return
+ try{
+ const next=restore?JSON.parse(localStorage.getItem(backupKey)):seed()
+ if(!Array.isArray(next?.jobs)||!Array.isArray(next.cat)||!Array.isArray(next.log))throw Error()
+ const raw=JSON.stringify(next),prior=JSON.stringify(S),oldCopy=localStorage.getItem(backupKey)
+ localStorage.setItem(backupKey,prior)
+ try{localStorage.setItem('poutada1',raw)}catch(e){if(oldCopy!=null)localStorage.setItem(backupKey,oldCopy);throw e}
+ S=next
+ }catch{return notice('Operación cancelada','No se pudo guardar la copia o aplicar el cambio. La demo activa se conserva. Comprueba el espacio disponible.')}
+ dlg.close();view(4);notice(restore?'Copia recuperada':'Demo restablecida','Puedes recuperar el estado anterior en Administración → Pruebas.')
+ },action)
+}
+function csv(){
+try{const rows=[['Orden','Barco','Tarea','Persona','Segundos','Estado','Coste EUR','Factura EUR'],...S.jobs.map((j,i)=>[ot(i),j.boat,j.t,people[j.u],sec(j),status(j),(sec(j)*cost[j.u]/3600).toFixed(2),j.billed?.sum??''])]
+exportFile('Taller-demo.csv',()=>new Blob(['\ufeff'+rows.map(r=>r.map(v=>'"'+safeCell(v).replaceAll('"','""')+'"').join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}),{Órdenes:rows})
+}catch{notice('No se pudo exportar','Revisa las órdenes. Los datos se conservan.')}
+}
+function guide(){pop('Prueba de taller','<p>Datos ficticios en este navegador. Cambia de perfil tocando A Poutada ☰ o en la barra lateral.</p><ol><li>En Mi jornada toca tu nombre y elige Brais y pulsa Hablar → Ejemplo de incidencia.</li><li>Confirma la incidencia y las dos horas.</li><li>En Taller abre Pitón I en revisión y pulsa Pasar a Oficina para autorización.</li><li>En Oficina revisa Pitón I y anota la aceptación simulada.</li><li>Vuelve a Brais y reanuda la intervención.</li><li>Consulta Dirección y restablece desde Administración.</li></ol><p>Sin envíos reales, autenticación ni sincronización. No introduzcas datos personales.</p>'+btn('Empezar','dlg.close()','primary'))}
+render()
+</script></html>

@@ -1,0 +1,103 @@
+# ==================================================
+# NAUTICA A POUTADA - DESARROLLO
+# ==================================================
+
+# Configuracion local de Codex
+.codex/
+prueba_codex/
+
+# Configuracion personal de editores
+.vscode/
+.idea/
+*.code-workspace
+
+# Variables de entorno y secretos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+service-account*.json
+
+# Dependencias JavaScript
+node_modules/
+.npm/
+.pnpm-store/
+.yarn/cache/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Bases de datos locales
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+*.dump
+
+# Informacion empresarial privada
+datos_privados/
+datos_reales/
+private/
+confidential/
+exports/
+exportaciones/
+importaciones/
+documentos_clientes/
+facturas_reales/
+nominas/
+golden_exports/
+
+# Copias de seguridad
+backups/
+*.bak
+*.backup
+*.old
+
+# Archivos comprimidos locales
+*.zip
+*.rar
+*.7z
+
+# Grabaciones y audios privados
+grabaciones/
+audios/
+uploads/
+
+# Registros y archivos temporales
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+
+# Informes de pruebas
+coverage/
+htmlcov/
+playwright-report/
+test-results/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Docker local
+docker-compose.override.yml
+
+# IMPORTANTE
+# No ignorar dist/ globalmente.
+# La referencia V0.8.2 contiene dist/index.html.
