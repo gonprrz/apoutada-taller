@@ -1,5 +1,6 @@
 import { change, id, type Change, type Row } from '../../storage/contract'
 import { civilDay } from '../../domain/time'
+import { demoDestination } from '../../domain/destination'
 
 export const author = 'diagnostico' as Change['authorId']
 export function sample(device: Change['deviceId']) {
@@ -23,13 +24,13 @@ export function action(type: 'work' | 'materials' | 'issue', task: TaskRow,
   if (type === 'work') {
     rows.push({ ...task, version: task.version + 1, technicalState: 'runningOrPaused', paused: true },
       { kind: 'span', id: id(), version: 1, assignmentId: assignment.id,
-        costDestinationId: id(), startedAtMs: now - 7200000, endedAtMs: now })
+        costDestinationId: demoDestination, startedAtMs: now - 7200000, endedAtMs: now })
   } else if (type === 'issue') {
     rows.push({ ...task, version: task.version + 1, technicalState: 'review', paused: false },
       { kind: 'issue', id: id(), version: 1, taskId, note: 'Observación ficticia', status: 'open' })
   } else {
     const relatedId = id<'material'>()
-    const base = { kind: 'material', taskId, author, date: civilDay(now), unit: 'ud',
+    const base = { kind: 'material', exampleLot: true, taskId, author, date: civilDay(now), unit: 'ud',
       description: 'Filtro', reference: 'SIM-01', version: 1 } as const
     rows.push(
       { ...base, id: relatedId, movement: 'withdrawn', quantity: 3 },
@@ -37,5 +38,7 @@ export function action(type: 'work' | 'materials' | 'issue', task: TaskRow,
       { ...base, id: id<'material'>(), relatedId, movement: 'returned', quantity: 1 },
     )
   }
-  return change(type, rows, device, author)
+  const op = change(type, rows, device, author)
+  if (type === 'materials') op.exampleLot = true
+  return op
 }

@@ -35,7 +35,8 @@ export function relations(rows: Row[]) {
       const prior = get(span.correctionOf, 'span')
       check(prior.kind === 'span' && prior.id !== span.id && prior.assignmentId === span.assignmentId)
     }
-    if (span.endedAtMs === undefined && (task.technicalState !== 'runningOrPaused' || task.paused)) {
+    if (span.endedAtMs === undefined && task.technicalState !== 'review' &&
+        (task.technicalState !== 'runningOrPaused' || task.paused)) {
       conflict = 'Contador activo en tarea no disponible'
     }
     if ((ends.get(assignment.personId) ?? 0) > span.startedAtMs) {
@@ -44,6 +45,26 @@ export function relations(rows: Row[]) {
     ends.set(assignment.personId, span.endedAtMs ?? Infinity)
   }
   return conflict
+}
+
+export function materialConflict(context: Row[], changes: Row[]) {
+  const materials = context.filter(r => r.kind === 'material')
+  const links = new Set(changes.filter(r => r.kind === 'material').map(m => m.relatedId))
+  for (const link of links) {
+    if (!link) continue
+    const withdrawal = materials.find(m => m.id === link)
+    check(withdrawal, 'Referencia inexistente de retirada')
+    const linked = materials.filter(m => m.relatedId === link)
+    if (withdrawal.movement !== 'withdrawn' ||
+        linked.some(m => m.movement !== 'used' && m.movement !== 'returned')) {
+      return 'Sentido de movimiento incompatible'
+    }
+    if (linked.some(m => m.unit !== withdrawal.unit || m.taskId !== withdrawal.taskId ||
+        m.reference !== withdrawal.reference)) return 'Revisar identidad de material'
+    if (linked.reduce((sum, m) => sum + m.quantity, 0) > withdrawal.quantity) {
+      return 'Uso y devolución superan la retirada'
+    }
+  }
 }
 
 export function consumed(rows: Row[], taskId: string, reference: string, unit: string) {

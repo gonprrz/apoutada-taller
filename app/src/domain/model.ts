@@ -33,6 +33,8 @@ export interface WorkSpan {
   readonly id: Id<'span'>
   readonly assignmentId: Assignment['id']
   readonly costDestinationId?: Id<'destination'>
+  readonly companyId?: Id<'company'>
+  readonly activityId?: Id<'activity'>
   readonly startedAtMs: number
   readonly endedAtMs?: number
 }

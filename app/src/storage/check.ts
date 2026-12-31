@@ -32,6 +32,7 @@ function measure(value: unknown) {
 }
 export function validate(row: unknown): asserts row is Row {
   object(row)
+  check(!('workerKey' in row), 'Clave derivada inesperada')
   key(row.id)
   positive(row.version)
   check(Number.isSafeInteger(row.version))
@@ -56,7 +57,9 @@ export function validate(row: unknown): asserts row is Row {
       break
     case 'span':
       key(row.assignmentId)
-      if (!row.sourceId || row.costDestinationId !== undefined) key(row.costDestinationId)
+      if (row.companyId !== undefined) key(row.companyId)
+      if (row.activityId !== undefined) key(row.activityId)
+      if (row.costDestinationId !== undefined) key(row.costDestinationId)
       if (row.correctionOf !== undefined) key(row.correctionOf)
       instant(row.startedAtMs)
       if (row.endedAtMs !== undefined) {
@@ -81,6 +84,7 @@ export function validate(row: unknown): asserts row is Row {
       }
       break
     case 'material':
+      if (row.exampleLot !== undefined) check(typeof row.exampleLot === 'boolean')
       key(row.taskId)
       text(row.author)
       date(row.date)
@@ -102,6 +106,7 @@ export function validate(row: unknown): asserts row is Row {
 
 export function validateChange(value: unknown): asserts value is Change {
   object(value)
+  if (value.exampleLot !== undefined) check(value.exampleLot === true && value.type === 'materials')
   key(value.id)
   key(value.authorId)
   key(value.deviceId)

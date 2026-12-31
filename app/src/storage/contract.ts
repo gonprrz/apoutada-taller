@@ -1,6 +1,6 @@
 import type { Assignment, Id, Issue, Person, Task, WorkOrder, WorkSpan } from '../domain/model'
 
-export const schema = 2
+export const schema = 3
 export type Meta = { key: 'device'; value: Id<'device'> }
 
 export function id<K extends string>(): Id<K> {
@@ -9,6 +9,7 @@ export function id<K extends string>(): Id<K> {
 
 export type Material = {
   kind: 'material'
+  exampleLot?: boolean
   id: Id<'material'>
   taskId: Task['id']
   author: string
@@ -36,6 +37,7 @@ export type Entry =
 // Ruta dentro de la instantánea inmutable. Nunca se usa como ID entre lotes.
 export type Row = Entry & { version: number; sourceId?: Id<'source'>; sourcePath?: string }
 export interface Change {
+  exampleLot?: boolean
   id: Id<'operation'>
   type: 'create' | 'work' | 'pause' | 'issue' | 'materials' | 'close' | 'import'
   authorId: Id<'user'>
@@ -45,6 +47,7 @@ export interface Change {
   rows: Row[]
 }
 export interface Operation extends Change {
+  requestedRows?: Row[]
   state: 'pending' | 'synced' | 'conflict'
   reason?: string
 }

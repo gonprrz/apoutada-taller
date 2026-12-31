@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
+import { credited } from '../../domain/transitions'
+import { classification } from '../../domain/destination'
 import { differences, exportCopy, readCopy, restore } from '../../backup/copy'
 import { example, importLegacy } from '../../migration/legacy'
 import { errorMessage, Workshop } from '../../storage/database'
@@ -31,8 +33,14 @@ export default function Diagnostics() {
     setMessage('Operación pendiente…')
     try {
       const result = await work()
-      setData(await db.diagnostics(selected.current))
-      setMessage(result)
+      try {
+        setData(await db.diagnostics(selected.current))
+        setMessage(result)
+      } catch (error) {
+        setFailed(true)
+        setData(undefined)
+        setMessage(result + ' · Lectura posterior fallida. Recarga los datos. ' + errorMessage(error))
+      }
     } catch (error) {
       setFailed(true)
       setMessage('Operación sin confirmar. ' + errorMessage(error))
@@ -59,14 +67,14 @@ export default function Diagnostics() {
   const spans = data?.spans ?? []
   const used = task ? consumed(data.items, task.id, 'SIM-01', 'ud') : 0
   const now = Date.now()
-  const hours = spans.some(s => s.startedAtMs > now && s.endedAtMs === undefined)
-    ? 'Revisar reloj' : (spans.reduce((sum, s) => sum + ((s.endedAtMs ?? now) - s.startedAtMs), 0)
-      / 3600000).toFixed(2) + ' h-persona'
+  const totals = credited(spans, data?.disputed ?? [], now)
+  const hours = (ms: number) => ms < 0 ? 'Revisar reloj' : (ms / 3600000).toFixed(2) + ' h-persona'
 
   async function save(op: Change) {
     setRetry(op)
     const result = await db.save(op)
     setRetry(undefined)
+    if (result === 'duplicate') return 'Registro ya existente. Se conservan los datos locales.'
     if (result !== 'saved' && result !== 'duplicate') {
       setFailed(true)
       return 'Conflicto registrado. ' + result
@@ -106,7 +114,9 @@ export default function Diagnostics() {
     {data && <>
       <p>Órdenes: {data.orders} · Tareas: {data.taskCount}
         {' · '}Tramos: {spans.length} · Movimientos: {data.movements}</p>
-      <p>Tiempo al consultar: {hours} · Saldo heredado: {data.balance} s</p>
+      <p>Tiempo acreditado: {hours(totals.confirmed)} · Provisional: {hours(totals.provisional)}
+        {' · '}Saldo heredado: {data.balance} s</p>
+      <p>Tramos con destino pendiente: {spans.filter(s => classification(s) === 'pending').length}</p>
       <p>Pendientes de enviar: {data.pending} · Conflictos: {data.conflicts}</p>
       <button disabled={busy} onClick={() => run(async () => {
         setDetails(JSON.stringify(await db.snapshot(), null, 2))
@@ -137,7 +147,8 @@ export default function Diagnostics() {
             'OT procesadas: ' + report.processed, 'creadas: ' + report.created,
             'omitidas: ' + report.skipped, 'rechazadas: ' + report.rejected,
             'saldo de origen: ' + report.before + ' s', 'saldo local del lote: ' + report.after + ' s',
-            'sin detalle: ' + report.undetailed + ' s', ...report.warnings, ...report.differences,
+            'saldo inicial: ' + report.initial + ' s', 'detalle diario: ' + report.reliable + ' s',
+            'sin detalle fiable: ' + report.undetailed + ' s', ...report.warnings, ...report.differences,
           ].join(' · ')
         })}>
           Importar ejemplo V0.8.2</button>

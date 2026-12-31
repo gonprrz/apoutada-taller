@@ -44,6 +44,8 @@ export function convert(input: unknown) {
   })
   let before = 0
   let undetailed = 0
+  let initial = 0
+  let reliable = 0
   const warnings = ['Unidad de previsión heredada y destino económico sin confirmar. Ver original.']
   for (const [index, job] of jobs.entries()) {
     const first = rows.length
@@ -77,9 +79,12 @@ export function convert(input: unknown) {
       date(span[0])
       check(Number.isFinite(span[1]) && span[1] >= 0)
       text(span[2])
-      detailed += span[1]
+      if (span[2] === 'Saldo inicial de demo') initial += span[1]
+      else if (span[2] === 'Manual' || span[2] === 'Contador') detailed += span[1]
+      else warnings.push('Origen de apunte sin fecha fiable: ' + span[2])
     }
     before += job.s
+    reliable += detailed
     undetailed += Math.max(0, job.s - detailed)
     if (detailed !== job.s) warnings.push('Diferencia entre saldo y detalle diario: ' + (job.s - detailed) + ' s')
     // Los apuntes diarios no contienen extremos. El total s se cuenta una sola vez.
@@ -125,10 +130,22 @@ export function convert(input: unknown) {
   }
   instant(before)
   const after = rows.reduce((sum,r) => sum + (r.kind === 'balance' ? r.seconds : 0), 0)
-  return { rows, origin: input.origin, processed: jobs.length, before, after, undetailed, warnings }
+  return { rows, origin: input.origin, processed: jobs.length, before, after, initial, reliable, undetailed, warnings }
 }
 
-export async function importLegacy(db: Workshop, input: unknown, author: Id<'user'>) {
+function content(original: string) {
+  const data: unknown = JSON.parse(original)
+  object(data)
+  const { origin, ...snapshot } = data
+  return canonical(snapshot)
+}
+
+export function importLegacy(db: Workshop, input: unknown, author: Id<'user'>) {
+  return db.importSnapshot(input, author)
+}
+
+export async function stageImport(db: Workshop, input: unknown, author: Id<'user'>,
+  persist: (proposal: ReturnType<typeof change>) => Promise<string>) {
   const { rows, origin, ...summary } = convert(input)
   const original = canonical(input)
   const device = await db.device()
@@ -152,7 +169,16 @@ export async function importLegacy(db: Workshop, input: unknown, author: Id<'use
         rejected: match ? 0 : summary.processed,
         differences: match ? ['Lote ya pendiente de revisión'] : [source.original, original] }
     }
-    const result = await db.save(change('import', rows, device, author))
+    const identity = content(original)
+    const similar = await db.records.where('kind').equals('source')
+      .filter(row => row.kind === 'source' && content(row.original) === identity).first()
+    const proposal = change('import', rows, device, author)
+    if (similar?.kind === 'source') {
+      const reason = 'Posible duplicado del origen ' + similar.origin
+      await db.operations.add({ ...proposal, state: 'conflict', reason })
+      return { ...summary, after: 0, created: 0, skipped: 0, rejected: summary.processed, differences: [reason] }
+    }
+    const result = await persist(proposal)
     const saved = result === 'saved'
     return { ...summary, after: saved ? summary.after : 0, created: saved ? summary.processed : 0, skipped: 0,
       rejected: saved ? 0 : summary.processed, differences: saved ? [] : [result] }

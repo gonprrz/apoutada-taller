@@ -103,3 +103,33 @@ Cobertura de docs/BLOQUE_B.md, apartado 20. Casos agrupados por comportamiento e
 | 71–73 | Actualización 1 a 2 con filas y operaciones reales de prueba, y reversión al fallar tras una eliminación en base temporal. |
 
 Prueba física pendiente de Gonzalo. En una base inicialmente vacía el circuito de diagnóstico deja una OT, una tarea, un tramo de dos horas, tres movimientos, dos filtros utilizados y cuatro operaciones pendientes. Guardar la copia fuera del navegador y verificar comparación antes de modificar el original. La importación de ejemplo añade 7200 s históricos, 3600 sin detalle diario. Repetirla omite una OT. Validar también persistencia al cerrar el navegador y mensajes de error. Pendientes del futuro bloque C: decidir uso compartido, permisos y resolución de incidencias antes de trasladar Mi jornada.
+
+## V0.9.0-dev.2.1 · Bloque B.1 · 31 de diciembre de 2026
+
+Base af6a606, rama feature/base-v090. Correcciones de integridad previas a Mi jornada. Se observaron cinco fallos de regresión antes de corregir. Evidencia con Dexie 4.4.7 y fake-indexeddb 6.2.9 en app/tests/storage.test.ts, salvo indicación.
+
+| Hallazgo | Evidencia y decisión |
+|---|---|
+| A-01 confirmado para diagnóstico | Dos acciones distintas de dos conexiones sumaban 4 filtros. Ahora el lote de ejemplo se comprueba dentro de la transacción y queda en 2. Otra retirada física identificada permite llegar a 4. Se comprueban sentido, referencia, unidad, tarea y suma de usos y devoluciones vinculados. El ID de fila identifica el movimiento, separado del ID de envío. Exceso concurrente queda en conflicto. |
+| A-02 confirmado | Tras cambio de título, inicio 10 h y pausa 12 h, a las 17 h se computaban 7 h. La pausa se aplica sobre la tarea vigente solo si sigue siendo compatible el tramo y se guarda también la propuesta original. Tras reapertura, reenvío y copia quedan 2 h. En conflicto sobre tramo abierto, 2 h acreditadas y 5 provisionales. Con cierre a las 13 h y reinicio a las 14 h, 2 acreditadas y 4 provisionales. El tramo nuevo sigue abierto. |
+| A-03 confirmado | Se reactivaba una tarea terminada. Se comparan estados y versiones, se bloquean salidas ordinarias de espera, revisión y terminada y se usa decideClosure al cerrar. Se truncan ms a segundos tras sumar o unir intervalos. 2:29:59 y 2:29:59.999 cierran, 2:30:00 exige revisión con previsión de 2 h. La incidencia conserva la actividad del ayudante y obliga a revisión. Sin unidad heredada, cierre bloqueado. |
+| M-01 confirmado | Muestra fiel de init con cinco saldos de demo. De 18190 s conservados, antes 0 sin fecha fiable y ahora 18190. Se separan Manual, Contador y saldo inicial, con el apunte original preservado. Probados fracciones, detalle superior, ausencia y mezcla. |
+| M-02 confirmado | Otro origen con igual instantánea duplicaba la OT. Comparación canónica excluyendo origin, conservación de una propuesta para revisión y un solo saldo de 7200 s. Los lotes parecidos requieren conciliación humana. |
+| M-03 matizado | Un ID válido no verificaba un destino. Solo demo-taller identifica el ejemplo. Ausencias y UUID antiguos quedan pendientes. Sociedad y actividad son opcionales independientes. Se rechazan cambios de destino al cerrar el tramo. |
+| M-04 confirmado | Se conserva apoutada-dev-b y sus tres tablas. Esquema 3 añade relatedId y [workerKey+startedAtMs]. workerKey deriva de la asignación al guardar, migrar y restaurar. Se excluye del historial y de la copia lógica. Se rechaza una clave aportada por el llamante. Probados esquema 2 a 3, fallo inyectado con reversión y copia de formato 1 serializada como en esquema 2, restaurada dos veces. |
+| B-01 preventivo | Restaurar en aislamiento conserva el dispositivo emisor para comparación exacta. La futura activación operativa deberá generar la identidad propia del receptor. |
+| B-02 confirmado por inspección | Separamos el resultado de escritura del fallo de lectura posterior y retiramos los controles obsoletos hasta recargar. Mantener el diagnóstico separado de la navegación operativa futura. Pendiente validación visual. |
+
+Medianas en ms de tres ejecuciones por distribución sobre 3000 tramos. Windows 11 y Node 22.20, fake-indexeddb en memoria. Cada celda representa antes / después. Los intentos de solape, inicio contiguo y pausa incluyen validación y escritura. La preparación incluye carga directa de los datos de ensayo.
+
+| Asignaciones / personas | Preparación | Vecinos | Solape | Inicio | Pausa |
+|---|---|---|---|---|---|
+| 1 / 1 | 429.66 / 507.60 | 0.58 / 0.51 | 1.34 / 1.59 | 2.94 / 2.05 | 2.22 / 2.45 |
+| 1000 / 1 | 733.69 / 871.29 | 83.37 / 0.29 | 120.12 / 0.93 | 83.29 / 2.01 | 74.72 / 2.17 |
+| 1000 / 100 | 757.86 / 888.86 | 0.67 / 0.31 | 2.24 / 1.08 | 1.71 / 1.72 | 2.08 / 1.57 |
+
+Antes se consultaban las claves de persona y dos rangos por asignación (3, 2001 y 21 consultas lógicas). Ahora dos rangos por persona. Aumenta la preparación y el espacio del índice. Quedan el recorrido por participantes de cada tarea, el histórico al cerrar, los totales del diagnóstico y las instantáneas de copia. Medición opcional con VITE_MEASURE=1 en el proceso de Vitest y filtro de nombre «asignaciones, .*personas» sobre tests/storage.test.ts. No extrapolar al móvil.
+
+Validación final desde app/ con npm.cmd run typecheck, npm.cmd test y npm.cmd run build, salida 0. 86 Vitest (64 previas y 22 nuevas), 108 equivalencias y tres regresiones originales (12, 122 y 28 comprobaciones) correctas. Sin navegación ni datos reales. Prueba manual adicional: abrir la misma OT en dos pestañas antes de registrar materiales, pulsar en ambas y recargar. Deben quedar tres movimientos y dos utilizados. La pausa concurrente y los cierres se verifican por pruebas automatizadas.
+
+Recomendación: se puede preparar C tras decisión de Gonzalo. Antes de habilitar excepciones acordar con Borja quién detiene o cierra tareas compartidas y resuelve conflictos, con Chefa cómo conciliar materiales y lotes dudosos y con Dirección el catálogo real de destinos. Pendientes pruebas físicas de actualización, conservación local, descargas y recuperación.

@@ -1,5 +1,5 @@
 import { canonical, check, instant, object, text, validate, validateChange } from '../storage/check'
-import { Workshop } from '../storage/database'
+import { indexed, Workshop } from '../storage/database'
 import { schema, type Meta, type Operation, type Row } from '../storage/contract'
 import { relations } from '../storage/integrity'
 import { convert } from '../migration/legacy'
@@ -35,6 +35,9 @@ function integrity(data: unknown): asserts data is Snapshot {
     check(op.state === 'pending' || op.state === 'synced' || op.state === 'conflict')
     if (op.state === 'conflict') text(op.reason)
     validateChange(op)
+    if (op.requestedRows !== undefined) {
+      validateChange({ ...op, rows: op.requestedRows })
+    }
     check(!ids.has(op.id))
     ids.add(op.id)
     if (op.state === 'conflict') continue
@@ -70,9 +73,9 @@ export function readCopy(raw: string) {
   catch { throw Error('Copia corrupta: JSON ilegible') }
   object(parsed)
   const { checksum: expected, ...copy } = parsed
-  // El esquema 2 añade índices. El contenido de las filas del esquema 1 sigue vigente.
+  // Los índices físicos se reconstruyen al restaurar, sin alterar la instantánea.
   check(copy.format === 'apoutada-synthetic' && copy.version === 1 &&
-    (copy.schema === 1 || copy.schema === schema),
+    (copy.schema === 1 || copy.schema === 2 || copy.schema === schema),
     'La copia seleccionada no es compatible')
   instant(copy.exportedAtMs)
   check(checksum(copy) === expected, 'Copia corrupta o incompleta')
@@ -96,7 +99,7 @@ export async function restore(raw: string) {
         return
       }
       await isolated.metadata.bulkAdd(data.metadata)
-      await isolated.records.bulkAdd(data.records)
+      await isolated.records.bulkAdd(indexed(data.records))
       await isolated.operations.bulkAdd(data.operations)
       check(!differences(data, await isolated.snapshot()).length, 'Restauración incompleta')
     })
