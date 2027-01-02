@@ -2,7 +2,7 @@ import Dexie, { type Table } from 'dexie'
 import { canonical, check, validateChange } from './check'
 import { id, schema, type Change, type Operation, type Row, type Meta } from './contract'
 import { relations, materialConflict } from './integrity'
-import { compatiblePause, transition } from '../domain/transitions'
+import { compatiblePause, transition, hasDispute } from '../domain/transitions'
 import { stageImport } from '../migration/legacy'
 
 export const activeName = 'apoutada-dev-b'
@@ -191,7 +191,8 @@ export class Workshop extends Dexie {
   }
 
   async save(input: Change) {
-    check(input.type !== 'import' && !input.rows.some(r => r.kind === 'source' || r.kind === 'balance'),
+    check(input.type !== 'import' && input.type !== 'journey' &&
+      !input.rows.some(r => r.kind === 'source' || r.kind === 'balance' || r.kind === 'day'),
       'Use el importador de instantáneas')
     return this.persist(input)
   }
@@ -254,7 +255,11 @@ export class Workshop extends Dexie {
           'El tramo requiere la versión de su tarea')
       }
       if (type !== 'import' && !conflict) {
-        conflict = this.transitions(op, existing, context)
+        if (type === 'close') {
+          const disputed = await this.operations.where('state').equals('conflict').toArray()
+          if (hasDispute(context, disputed)) conflict = 'Tiempo discutido. Revisar con Borja.'
+        }
+        conflict ??= this.transitions(op, existing, context)
         conflict ??= materialConflict(context, rows)
       }
       conflict ??= relations(context)

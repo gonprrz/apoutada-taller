@@ -10,13 +10,20 @@ export function relations(rows: Row[]) {
     check(row && row.kind === kind, 'Referencia inexistente o incompatible: ' + kind)
     return row
   }
+  const days = new Set<string>()
   const ends = new Map<string, number>()
   const spans = rows.filter(r => r.kind === 'span').sort((a,b) => a.startedAtMs - b.startedAtMs)
   for (const row of rows) {
     if (row.sourceId) get(row.sourceId, 'source')
     if ('taskId' in row) get(row.taskId, 'task')
     if (row.kind === 'task') get(row.orderId, 'order')
-    if (row.kind === 'assignment') get(row.personId, 'person')
+    if (row.kind === 'assignment' || row.kind === 'day') get(row.personId, 'person')
+    if (row.kind === 'day') {
+      const key = row.personId + ':' + row.date
+      check(!days.has(key),'Jornada duplicada')
+      days.add(key)
+    }
+    if (row.kind === 'issue' && row.reporter) get(row.reporter, 'person')
     if (row.kind === 'balance') get(row.assignmentId, 'assignment')
     if (row.kind === 'material' && row.relatedId) {
       const other = get(row.relatedId, 'material')
@@ -39,6 +46,7 @@ export function relations(rows: Row[]) {
         (task.technicalState !== 'runningOrPaused' || task.paused)) {
       conflict = 'Contador activo en tarea no disponible'
     }
+    if (span.voided) continue
     if ((ends.get(assignment.personId) ?? 0) > span.startedAtMs) {
       conflict = 'Tramos incompatibles para la misma persona'
     }

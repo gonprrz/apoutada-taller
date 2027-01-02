@@ -10,9 +10,9 @@ import { action, author, sample } from './samples'
 
 type Snapshot = Awaited<ReturnType<Workshop['snapshot']>>
 
-export default function Diagnostics() {
+export default function Diagnostics({ name }: { name?: string }) {
   const [message, setMessage] = useState('Abriendo IndexedDB…')
-  const [db] = useState(() => new Workshop(undefined, () => setMessage('Actualización bloqueada. Cierra las demás pestañas.')))
+  const [db] = useState(() => new Workshop(name, () => setMessage('Actualización bloqueada. Cierra las demás pestañas.')))
   const [data, setData] = useState<Awaited<ReturnType<Workshop['diagnostics']>>>()
   const selected = useRef('')
   const [details, setDetails] = useState('')
@@ -123,7 +123,7 @@ export default function Diagnostics() {
         return 'Registros y operaciones leídos'
       })}>Consultar registros y operaciones</button>
       {details && <pre>{details}</pre>}
-      <h3>Datos ficticios</h3>
+      {!name && <><h3>Datos ficticios</h3>
       <button disabled={busy || !!retry} onClick={() => run(async () => save(sample(await db.device())))}>
         Crear OT ficticia</button>
       {task && <label>Orden de prueba
@@ -153,6 +153,7 @@ export default function Diagnostics() {
         })}>
           Importar ejemplo V0.8.2</button>
       </div>
+      </>}
       <h3>Copias JSON de prueba</h3>
       <p><button disabled={busy} onClick={() => run(download)}>Exportar copia</button></p>
       <label>Seleccionar y validar copia

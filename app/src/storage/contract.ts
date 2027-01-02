@@ -23,13 +23,29 @@ export type Material = {
   original?: string
 }
 
+export type Shift = { start: string; end: string; startDelay: number; endDelay: number }
+export type Pending = { ref: string; route: 'Borja' | 'Oficina'; detail: string }
+export type Day = {
+  kind: 'day'
+  id: Id<'day'>
+  personId: Id<'person'>
+  date: string
+  resting: boolean
+  breakMarked: boolean
+  dismissed: ('start' | 'end')[]
+  pending: Pending[]
+  status: 'Sin confirmar' | 'Confirmada' | 'Confirmada con pendientes'
+  confirmation?: { at: number; author: string; completeNotes: boolean; revision: number }
+}
+
 export type Entry =
-  | (WorkOrder & { kind: 'order'; boat: string })
-  | (Person & { kind: 'person' })
-  | (Task & { kind: 'task'; title: string; paused?: boolean })
-  | (Assignment & { kind: 'assignment' })
-  | (WorkSpan & { kind: 'span'; correctionOf?: WorkSpan['id'] })
-  | (Issue & { kind: 'issue'; note: string })
+  | Day
+  | (WorkOrder & { kind: 'order'; boat: string; info?: string; provisional?: boolean })
+  | (Person & { kind: 'person'; shift?: Shift; profile?: number })
+  | (Task & { kind: 'task'; title: string; paused?: boolean; priority?: number; instructions?: string; internal?: boolean; enabled?: boolean })
+  | (Assignment & { kind: 'assignment'; role?: 'owner' | 'helper' | 'extra'; requestOrigin?: string; lastPause?: number; ended?: boolean })
+  | (WorkSpan & { kind: 'span'; correctionOf?: WorkSpan['id']; reason?: string; voided?: boolean })
+  | (Issue & { kind: 'issue'; note: string; reporter?: Id<'person'>; date?: string })
   | Material
   | { kind: 'balance'; id: Id<'balance'>; assignmentId: Assignment['id']; seconds: number }
   | { kind: 'source'; id: Id<'source'>; origin: string; original: string }
@@ -39,7 +55,8 @@ export type Row = Entry & { version: number; sourceId?: Id<'source'>; sourcePath
 export interface Change {
   exampleLot?: boolean
   id: Id<'operation'>
-  type: 'create' | 'work' | 'pause' | 'issue' | 'materials' | 'close' | 'import'
+  type: 'create' | 'work' | 'pause' | 'issue' | 'materials' | 'close' | 'import' | 'journey'
+  command?: string
   authorId: Id<'user'>
   deviceId: Id<'device'>
   createdAtMs: number

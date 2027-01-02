@@ -133,3 +133,11 @@ Antes se consultaban las claves de persona y dos rangos por asignación (3, 2001
 Validación final desde app/ con npm.cmd run typecheck, npm.cmd test y npm.cmd run build, salida 0. 86 Vitest (64 previas y 22 nuevas), 108 equivalencias y tres regresiones originales (12, 122 y 28 comprobaciones) correctas. Sin navegación ni datos reales. Prueba manual adicional: abrir la misma OT en dos pestañas antes de registrar materiales, pulsar en ambas y recargar. Deben quedar tres movimientos y dos utilizados. La pausa concurrente y los cierres se verifican por pruebas automatizadas.
 
 Recomendación: se puede preparar C tras decisión de Gonzalo. Antes de habilitar excepciones acordar con Borja quién detiene o cierra tareas compartidas y resuelve conflictos, con Chefa cómo conciliar materiales y lotes dudosos y con Dirección el catálogo real de destinos. Pendientes pruebas físicas de actualización, conservación local, descargas y recuperación.
+
+## 02/01/2027 · Bloque C.1 · V0.9.0-dev.3
+
+Mi jornada es la entrada normal de app/. Escenario sintético explícito e independiente, perfiles por pestaña, búsqueda, participación mixta, imprevistos, reloj persistente, cambios atómicos, pausas, ayuda, descanso, incidencias, simulación de voz y revisión diaria con correcciones y solicitudes. Confirmar la jornada no cierra la OT. Los tiempos discutidos no fundamentan cierres definitivos.
+
+Dexie conserva esquema 3 y copia lógica 1. Se añaden jornadas, metadatos de participación y operaciones idempotentes. Se corrigió una colisión con el índice único de importación separando el origen del encargo. Sin dependencias nuevas. Diagnóstico B.1 y copias de jornada están separados en desarrollo.
+
+Desde app/ pasaron npm.cmd run typecheck, npm.cmd test (105 pruebas y 108 equivalencias) y npm.cmd run build. Iniciar con npm.cmd run dev. Véase [validación C.1](docs/VALIDACION_C1.md) para recuperación, alcance y pruebas físicas pendientes. Sin navegador, datos reales ni C.2.

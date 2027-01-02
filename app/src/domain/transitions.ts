@@ -6,6 +6,14 @@ import { times } from './time'
 type TaskRow = Extract<Row, { kind: 'task' }>
 type SpanRow = Extract<Row, { kind: 'span' }>
 
+export function hasDispute(rows: Row[], operations: Operation[]) {
+  const keys = new Set(rows.filter(r => r.kind === 'assignment').map(r => r.id))
+  const tasks = new Set(rows.filter(r => r.kind === 'task').map(r => r.id))
+  return operations.some(op => op.state === 'conflict' && op.rows.some(row =>
+    row.kind === 'span' && (keys.has(row.assignmentId) ||
+      op.rows.some(r => r.kind === 'task' && tasks.has(r.id)))))
+}
+
 // Solo el título puede proceder de una edición concurrente independiente.
 export function compatiblePause(old: TaskRow, proposed: TaskRow) {
   return old.version >= proposed.version && proposed.version > 1 &&
@@ -45,14 +53,18 @@ export function transition(type: Change['type'], old: TaskRow, next: TaskRow,
   }
   if (type !== 'close' || active) return 'Transición no permitida o hay tramos abiertos'
   if (old.sourceId) return 'Revisar saldo y unidad de previsión heredados'
+  const required = closureState(old, spans, issues)
+  if (!required) return 'Datos de cierre insuficientes o incompatibles'
+  if (proposed !== required) return 'Cierre incompatible. Estado requerido: ' + required
+}
+
+export function closureState(old: TaskRow, spans: SpanRow[], issues: Extract<Row, {kind:'issue'}>[]) {
   const unit = old.forecast?.unit ?? issues.find(i => i.extension?.status === 'accepted')?.extension?.amount.unit ?? 'duration'
   const totals = times(spans, 0)
   const ms = unit === 'duration' ? totals.durationMs : totals.personMs
   // Truncar una sola vez, después de unir o sumar todos los intervalos.
   const decision = decideClosure({ forecast: old.forecast, issues, actual: { unit, seconds: Math.floor(ms / 1000) } })
-  if (decision.outcome !== 'direct' && decision.outcome !== 'review') return 'Datos de cierre insuficientes o incompatibles'
-  const required = decision.outcome === 'direct' ? 'finished' : 'review'
-  if (proposed !== required) return 'Cierre incompatible. Estado requerido: ' + required
+  return decision.outcome === 'direct' ? 'finished' : decision.outcome === 'review' ? 'review' : undefined
 }
 
 // Un tramo discutido no acredita tiempo posterior a la primera parada comunicada.

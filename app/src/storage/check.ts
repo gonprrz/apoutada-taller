@@ -1,4 +1,5 @@
 import { legacyStates } from '../domain/model'
+import { validShift } from '../domain/shift'
 import type { Change, Row } from './contract'
 
 export function check(value: unknown, message = 'Registro inválido'): asserts value {
@@ -41,17 +42,55 @@ export function validate(row: unknown): asserts row is Row {
     text(row.sourcePath)
   }
   switch (row.kind) {
-    case 'order': text(row.boat); break
-    case 'person': text(row.name); break
+    case 'day':
+      key(row.personId)
+      date(row.date)
+      check(typeof row.resting === 'boolean' && typeof row.breakMarked === 'boolean')
+      check(!row.resting || row.breakMarked)
+      check(Array.isArray(row.dismissed) && row.dismissed.every(v => v === 'start' || v === 'end'))
+      check(Array.isArray(row.pending))
+      for (const p of row.pending) {
+        object(p)
+        text(p.ref)
+        text(p.detail)
+        check(p.route === 'Borja' || p.route === 'Oficina')
+      }
+      if (row.status !== 'Sin confirmar') {
+        check(row.status === (row.pending.length ? 'Confirmada con pendientes' : 'Confirmada'))
+        object(row.confirmation)
+        instant(row.confirmation.at)
+        text(row.confirmation.author)
+        check(typeof row.confirmation.completeNotes === 'boolean')
+        positive(row.confirmation.revision)
+      } else check(row.confirmation === undefined)
+      break
+    case 'order':
+      text(row.boat)
+      if (row.info !== undefined) text(row.info)
+      if (row.provisional !== undefined) check(typeof row.provisional === 'boolean')
+      break
+    case 'person':
+      text(row.name)
+      if (row.profile !== undefined) instant(row.profile)
+      if (row.shift !== undefined) check(validShift(row.shift))
+      break
     case 'task':
       key(row.orderId)
       text(row.title)
+      if (row.priority !== undefined) instant(row.priority)
+      if (row.instructions !== undefined) text(row.instructions)
+      if (row.internal !== undefined) check(typeof row.internal === 'boolean')
+      if (row.enabled !== undefined) check(typeof row.enabled === 'boolean')
       check(Object.values(legacyStates).some(state => state === row.technicalState))
       if (row.paused !== undefined) check(typeof row.paused === 'boolean')
       if (row.waitingSeconds !== undefined) instant(row.waitingSeconds)
       if (row.forecast !== undefined) measure(row.forecast)
       break
     case 'assignment':
+      if (row.requestOrigin !== undefined) text(row.requestOrigin)
+      if (row.role !== undefined) check(['owner','helper','extra'].some(r => r === row.role))
+      if (row.lastPause !== undefined) instant(row.lastPause)
+      if (row.ended !== undefined) check(typeof row.ended === 'boolean')
       key(row.personId)
       key(row.taskId)
       break
@@ -62,6 +101,8 @@ export function validate(row: unknown): asserts row is Row {
       if (row.costDestinationId !== undefined) key(row.costDestinationId)
       if (row.correctionOf !== undefined) key(row.correctionOf)
       instant(row.startedAtMs)
+      if (row.reason !== undefined) text(row.reason)
+      if (row.voided !== undefined) check(row.voided === true && row.endedAtMs === row.startedAtMs)
       if (row.endedAtMs !== undefined) {
         instant(row.endedAtMs)
         check(row.endedAtMs >= row.startedAtMs, 'Duración negativa')
@@ -75,6 +116,8 @@ export function validate(row: unknown): asserts row is Row {
     case 'issue':
       key(row.taskId)
       text(row.note)
+      if (row.reporter !== undefined) key(row.reporter)
+      if (row.date !== undefined) date(row.date)
       check(row.status === 'open' || row.status === 'resolved')
       if (row.extension !== undefined) {
         object(row.extension)
@@ -111,7 +154,8 @@ export function validateChange(value: unknown): asserts value is Change {
   key(value.authorId)
   key(value.deviceId)
   instant(value.createdAtMs)
-  check(['create','work','pause','issue','materials','close','import'].some(t => t === value.type))
+  if (value.type === 'journey') text(value.command)
+  else check(['create','work','pause','issue','materials','close','import'].some(t => t === value.type))
   check(Array.isArray(value.rows) && value.rows.length)
   const ids = new Set<string>()
   for (const row of value.rows) {
